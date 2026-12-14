@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>물산 장려 운동 발표</title>
+<meta name="claude:search" content="물산 장려 운동 탐구보고서를 바탕으로 만든 인터랙티브 시네마틱 발표 화면이다. 키보드나 터치로 장면을 넘기면 카메라가 3차원 공간을 날아 다음 장면으로 이동한다. 검은 공간에 에메랄드빛 조명과 금속성 금빛 글자, 유리 패널이 어우러진 키노트 스타일 프레젠테이션이며 직접 만든 역사 체험 게임을 실행할 수 있다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
+<style>
+:root{--k0:#050505;--k1:#101412;--k2:#181A19;--e0:#064E3B;--e1:#047857;--e2:#10B981;--g0:#B88645;--g1:#D4AF37;--g2:#F5E3A3;--iv:#F5F3EB;--wh:#fff;--sh:50;--sp:cubic-bezier(.16,.96,.24,1.07);--ez:cubic-bezier(.22,.8,.2,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--k0);color:var(--iv);font-family:"Pretendard Variable",Pretendard,"SUIT Variable",SUIT,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.mj{font-family:"Nanum Myeongjo","Noto Serif KR","AppleMyungjo","Batang",serif}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background:radial-gradient(ellipse at 30% 20%,#0b3328 0%,#101412 45%,#050505 100%)}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;pointer-events:none}
+#mb{position:absolute;inset:0}
+#vp{position:absolute;inset:0;perspective:1600px;perspective-origin:50% 50%;transform-style:preserve-3d}
+#world{position:absolute;left:960px;top:540px;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0}
+.sc{position:absolute;left:-960px;top:-540px;width:1920px;height:1080px;transform-style:preserve-3d;transform-origin:50% 50%}
+.sc.hid{display:none}
+.ly{position:absolute;transform-style:preserve-3d}
+.bf .ly,.bf .actor{backface-visibility:hidden}
+/* 등장 */
+.r{opacity:0;transition:opacity var(--du,1s) var(--dl,0s) var(--ez),translate var(--du,1.2s) var(--dl,0s) var(--sp),scale var(--du,1.2s) var(--dl,0s) var(--sp),filter var(--du,1s) var(--dl,0s) var(--ez),clip-path var(--du,1.2s) var(--dl,0s) var(--ez)}
+.r-up{translate:0 70px 0}.r-dn{translate:0 -70px 0}.r-l{translate:-140px 0 0}.r-rt{translate:140px 0 0}.r-z{translate:0 0 -520px}.r-zf{translate:0 0 420px}.r-sc{scale:.82}.r-bl{filter:blur(16px)}
+.r-mask{clip-path:inset(0 100% 0 0)}.r-maskv{clip-path:inset(100% 0 0 0)}
+.r.on{opacity:1;translate:0 0 0;scale:1;filter:blur(0);clip-path:inset(0 0 0 0)}
+.r.gone,.chs.gone{opacity:0!important;translate:0 -60px 0!important;filter:blur(10px)!important}
+.chs .ch{display:inline-block;opacity:0;translate:var(--tx,0) var(--ty,0) var(--tz,0);rotate:var(--rr,0deg);filter:blur(var(--bb,6px));transition:opacity .9s calc(var(--i)*var(--st,45ms) + var(--dl,0s)) var(--ez),translate calc(1.1s + var(--m,0s)) calc(var(--i)*var(--st,45ms) + var(--dl,0s)) var(--sp),rotate 1.3s calc(var(--i)*var(--st,45ms) + var(--dl,0s)) var(--sp),filter .9s calc(var(--i)*var(--st,45ms) + var(--dl,0s)) var(--ez),letter-spacing 1.4s var(--ez)}
+.chs.on .ch{opacity:1;translate:0 0 0;rotate:0deg;filter:blur(0)}
+.chs.out .ch{opacity:0;translate:var(--ox,0) var(--oy,0) 900px;rotate:var(--rr,0deg);filter:blur(8px);transition-delay:calc(var(--j,0)*18ms)!important;transition-duration:1.1s!important}
+html.snap *{transition-duration:0s!important;transition-delay:0s!important}
+/* 공통 타이포 */
+.au{background:linear-gradient(100deg,#6b4c22 0%,var(--g0) 18%,var(--g1) 34%,var(--g2) 46%,#fff8df 50%,var(--g2) 54%,var(--g1) 66%,var(--g0) 84%,#6b4c22 100%);background-size:320% 100%;background-position:calc(var(--sh)*1%) 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.em{color:var(--e2)}
+.lab{font-size:30px;font-weight:600;color:var(--e2);letter-spacing:.02em}
+.h{font-weight:800;line-height:1.04;letter-spacing:-.035em}
+.b{font-size:40px;line-height:1.42;font-weight:500;color:var(--iv)}
+.s{font-size:30px;line-height:1.45;color:rgba(245,243,235,.78);font-weight:500}
+/* 유리 */
+.glass{border-radius:34px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(16,185,129,.25),inset 0 0 0 1px rgba(245,243,235,.10),0 40px 80px -30px rgba(0,0,0,.7)}
+/* 종이 사료 */
+.paper{background-color:#d9ceb2;background-image:var(--ptex),linear-gradient(160deg,#e9dfc4 0%,#cdbf9c 60%,#b5a37c 100%);color:#2a2418;box-shadow:0 50px 90px -20px rgba(0,0,0,.85),inset 0 0 80px rgba(80,55,20,.35);border-radius:4px}
+.paper .lines{position:absolute;left:44px;right:44px;bottom:48px;top:var(--lt,190px);background:repeating-linear-gradient(180deg,rgba(42,36,24,.42) 0 3px,transparent 3px 34px);-webkit-mask:linear-gradient(90deg,#000 0,#000 var(--lw,88%),transparent var(--lw,88%));opacity:.55}
+.note{font-size:20px;color:rgba(245,243,235,.5);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+.sc.away .ly{opacity:0!important;transition:opacity .9s ease!important}
+#s5 .spr circle{opacity:0;scale:0;transform-box:fill-box;transform-origin:center;transition:opacity .5s var(--d),scale 1s var(--d) var(--sp)}
+#s5 .spr line{opacity:0;transition:opacity .8s var(--d)}
+#s5 .spr.on circle,#s5 .spr.on line{opacity:1;scale:1}
+#s6 .ig,#s6 .og{opacity:0;transition:opacity 1.2s var(--ez)}
+#s6.st0 .ig,#s6.st1 .og{opacity:1}
+.auw{color:inherit}
+
+/* ── 고대 문명 테마 ── */
+:root{--ptex:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27300%27%20height%3D%27300%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.35%200%200%200%200%20.27%200%200%200%200%20.15%200%200%200%20.55%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E");--stone:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22260%22%20height%3D%22260%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.035%20.06%22%20numOctaves%3D%224%22%20seed%3D%227%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.12%200%200%200%200%20.14%200%200%200%200%20.13%200%200%200%201.1%20-.35%22/%3E%3C/filter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231a1e1c%22/%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23n%29%22/%3E%3C/svg%3E");--eng:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22square%22%3E%3Cpath%20d%3D%22M10%206H90M10%2094H90%22%20stroke%3D%22%23B88645%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M50%2018V40M50%2060V82M30%2050H42M58%2050H70%22%20stroke%3D%22%2310B981%22%20stroke-width%3D%221.4%22/%3E%3Cpath%20d%3D%22M50%2040L60%2050L50%2060L40%2050Z%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M18%2018H34V26M82%2018H66V26M18%2082H34V74M82%2082H66V74%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%22.9%22%20opacity%3D%22.8%22/%3E%3C/g%3E%3C/svg%3E")}
+.glass::after{content:"";position:absolute;inset:10px;pointer-events:none;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22%22%3E%3Cpath%20d%3D%22M2%2038V12L12%202H38%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M8%2038V15L15%208H38%22%20fill%3D%22none%22%20stroke%3D%22%23B88645%22%20stroke-width%3D%221%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.4%22%20fill%3D%22%2310B981%22/%3E%3C/g%3E%3C/svg%3E") left top/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%2840%200%29%20scale%28-1%201%29%22%3E%3Cpath%20d%3D%22M2%2038V12L12%202H38%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M8%2038V15L15%208H38%22%20fill%3D%22none%22%20stroke%3D%22%23B88645%22%20stroke-width%3D%221%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.4%22%20fill%3D%22%2310B981%22/%3E%3C/g%3E%3C/svg%3E") right top/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%280%2040%29%20scale%281%20-1%29%22%3E%3Cpath%20d%3D%22M2%2038V12L12%202H38%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M8%2038V15L15%208H38%22%20fill%3D%22none%22%20stroke%3D%22%23B88645%22%20stroke-width%3D%221%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.4%22%20fill%3D%22%2310B981%22/%3E%3C/g%3E%3C/svg%3E") left bottom/34px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20transform%3D%22translate%2840%2040%29%20scale%28-1%20-1%29%22%3E%3Cpath%20d%3D%22M2%2038V12L12%202H38%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M8%2038V15L15%208H38%22%20fill%3D%22none%22%20stroke%3D%22%23B88645%22%20stroke-width%3D%221%22%20opacity%3D%22.6%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.4%22%20fill%3D%22%2310B981%22/%3E%3C/g%3E%3C/svg%3E") right bottom/34px no-repeat}
+.glass{box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 1px rgba(212,175,55,.22),inset 0 0 40px rgba(16,185,129,.12),0 40px 80px -30px rgba(0,0,0,.75)}
+.hd::before{content:"";position:absolute;left:0;top:-74px;width:58px;height:58px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229%22%20fill%3D%22none%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%221.6%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%23B88645%22%20stroke-width%3D%221%22%20stroke-dasharray%3D%223%204%22/%3E%3Cpath%20d%3D%22M32%208L50%2032L32%2056L14%2032Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5E3A3%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M32%2020L41%2032L32%2044L23%2032Z%22%20fill%3D%22%2310B981%22%20opacity%3D%22.85%22/%3E%3Cpath%20d%3D%22M32%200V8M32%2056V64M0%2032H8M56%2032H64%22%20stroke%3D%22%23D4AF37%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E") center/contain no-repeat;rotate:-120deg;scale:.4;transition:rotate 1.8s .2s var(--sp),scale 1.4s .2s var(--sp)}
+.hd.on::before{rotate:0deg;scale:1}
+/* 회전하는 고리 구조물 */
+#aRing .ai{width:1400px;height:1400px;transform-style:preserve-3d}
+#aRing .rl{position:absolute;inset:0;transform-style:preserve-3d}
+#aRing svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:rot var(--sp2,90s) linear infinite}
+#aRing .rv svg{animation-direction:reverse}
+@keyframes rot{to{rotate:360deg}}
+/* 떠 있는 석재 오브젝트 */
+.mono{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.mono .bob{position:absolute;transform-style:preserve-3d;animation:bob var(--bt,9s) ease-in-out infinite alternate}
+@keyframes bob{from{translate:0 -26px 0;rotate:0 1 0 -6deg}to{translate:0 26px 0;rotate:0 1 0 6deg}}
+.mono .f{position:absolute;left:0;top:0;background:var(--stone);background-size:260px;backface-visibility:hidden}
+.mono .f::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--sh0,180deg),rgba(255,255,255,var(--hi,0)),rgba(0,0,0,var(--lo,.35)))}
+.mono .fr{box-shadow:inset 0 0 0 3px rgba(184,134,69,.85),inset 0 0 0 7px rgba(5,5,5,.6),inset 0 0 0 9px rgba(212,175,55,.35)}
+.mono .fr::before{content:"";position:absolute;inset:14%;background:var(--eng) center/100% 100% no-repeat;opacity:var(--gl,.9);z-index:1}
+.mono .tp{--hi:.10;--lo:.05}.mono .bt{--hi:0;--lo:.7}.mono .sd{--lo:.5}
+
+html.lite .pmono,html.lite .rl.x{display:none}
+html.idle #aRing svg,html.idle .mono .bob{animation-play-state:paused}
+</style></head><body>
+<canvas id="gl"></canvas>
+<svg width="0" height="0" style="position:absolute"><filter id="mbf" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage"><div id="mb"><div id="vp"><div id="world">
+
+<!-- ═════════ 0 오프닝 ═════════ -->
+<style>
+#s0 .doc{width:var(--w);height:var(--h)}
+#s0 .doc::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(5,5,5,.15),rgba(5,5,5,.55));border-radius:4px}
+#s0 .dk{position:absolute;left:44px;top:46px;font-size:30px;font-weight:700;letter-spacing:.04em}
+#s0 .dt{position:absolute;left:44px;top:88px;font-size:76px;font-weight:800;letter-spacing:-.02em}
+#s0 .np{background-color:#cfc5aa}
+#s0 .np .dk{font-size:26px}
+#s0 .np .dt{font-size:58px;top:80px}
+#s0 .np .cols{position:absolute;left:40px;right:40px;top:180px;bottom:40px;background:repeating-linear-gradient(90deg,transparent 0 calc(33.3% - 10px),rgba(42,36,24,.6) calc(33.3% - 10px) calc(33.3% - 8px),transparent calc(33.3% - 8px) 33.3%),repeating-linear-gradient(180deg,rgba(42,36,24,.4) 0 3px,transparent 3px 26px);opacity:.6}
+#opKick{left:0;width:1920px;top:318px;text-align:center;font-size:32px;font-weight:600;color:var(--e2);letter-spacing:.18em}
+#opTitle{left:0;width:1920px;top:368px;text-align:center;font-size:232px;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;color:var(--iv);text-shadow:0 0 60px rgba(16,185,129,.25)}
+#opLine{left:560px;top:640px;width:800px;height:3px}
+#opLine i{display:block;height:100%;background:linear-gradient(90deg,transparent,var(--g1) 30%,var(--g2) 50%,var(--g1) 70%,transparent);transform-origin:50% 50%;scale:0 1;transition:scale 1.6s .9s var(--ez)}
+#opLine.on i{scale:1 1}
+#opSub{left:0;width:1920px;top:676px;text-align:center;font-size:44px;font-weight:500;color:var(--iv)}
+#opBy{left:0;width:1920px;top:780px;text-align:center;font-size:32px;font-weight:600;color:rgba(245,243,235,.7)}
+#opBy b{color:var(--iv);font-weight:700;margin-right:18px}
+</style>
+<section class="sc" id="s0">
+  <div class="ly doc paper df r r-z" data-s="0" data-z="-1300" data-ry="22" style="--dl:.4s;--du:2.4s;left:40px;top:50px;--w:400px;--h:520px"><div class="dk mj">조선물산장려회</div><div class="dt mj">취지서</div><div class="lines"></div></div>
+  <div class="ly doc paper np df r r-z" data-s="0" data-z="-1700" data-ry="-24" style="--dl:.7s;--du:2.6s;left:1500px;top:40px;--w:380px;--h:560px"><div class="dk mj">당시 신문 기록</div><div class="dt mj">모자 공장</div><div class="cols"></div></div>
+  <div class="ly doc paper df r r-z" data-s="0" data-z="-700" data-ry="-14" style="--dl:1s;--du:2.2s;left:1420px;top:790px;--w:440px;--h:250px;--lt:150px"><div class="dk mj">당시 신문 기록</div><div class="dt mj" style="font-size:62px">무명값</div><div class="lines"></div></div>
+  <div class="ly doc paper df r r-z" data-s="0" data-z="-500" data-ry="12" style="--dl:1.2s;--du:2.2s;left:60px;top:800px;--w:520px;--h:220px;--lt:150px;--lw:60%"><div class="dk mj">조선청년회연합회 표어</div><div class="dt mj" style="font-size:52px">내 살림 내 것으로</div></div>
+  <div class="ly r r-bl" id="opKick" data-s="0" style="--dl:.3s">탐구보고서 발표</div>
+  <div class="ly h chs" id="opTitle" data-s="0" data-st="70ms" data-dl=".2s">물산 장려 운동</div>
+  <div class="ly" id="opLine" data-s="0"><i></i></div>
+  <div class="ly r r-mask" id="opSub" data-s="0" style="--dl:1.5s;--du:1.6s">평양에서 시작해 전국으로 퍼진 운동, 그리고 열기가 식은 이유</div>
+  <div class="ly r r-up" id="opBy" data-s="0" style="--dl:2.1s"><b>1421 이주영</b>진로희망 인문 사회계열</div>
+</section>
+
+<!-- ═════════ 1 탐구 동기 ═════════ -->
+<style>
+#s1 .q1{left:150px;top:220px;font-size:64px;font-weight:600;color:rgba(245,243,235,.8)}
+#s1 .q2{left:140px;top:320px;font-size:150px;line-height:1.08;width:1700px}
+#s1 .pn{width:780px;height:250px;padding:44px 56px}
+#s1 .pn .lab{display:block;margin-bottom:16px}
+#s1 .pn p{font-size:50px;font-weight:700;line-height:1.25}
+#s1 .cap{left:150px;top:1010px;font-size:38px;font-weight:600;color:var(--iv)}
+#s1 .cap .em{font-weight:800}
+</style>
+<section class="sc" id="s1">
+  <div class="ly q1 r r-up" data-s="0" style="--dl:.2s">토산품을 찾는 사람은 늘었다.</div>
+  <div class="ly q2 h chs" data-s="0" data-dl=".7s" data-st="40ms">그런데 왜 열기는<br><span class="au">오래가지 못했을까?</span></div>
+  <div class="ly glass pn r r-l df" data-s="1" data-z="-120" style="left:140px;top:690px"><span class="lab">생산자의 입장</span><p>물건이 잘 팔리면 좋은 일이다</p></div>
+  <div class="ly glass pn r r-rt df" data-s="1" data-z="-120" style="left:1000px;top:690px;--dl:.35s"><span class="lab" style="color:var(--g2)">소비자의 입장</span><p>값이 오르면 토산품을 계속 살 수 있을까?</p></div>
+  <div class="ly cap r r-mask" data-s="2" style="--du:1.4s">이 질문을 중심으로 운동의 <span class="em">성과</span>와 <span class="em">한계</span>를 살펴보았다</div>
+</section>
+
+<!-- ═════════ 2 연구 방법 ═════════ -->
+<style>
+#s2 .hd{left:140px;top:80px;font-size:84px}
+#s2 .pa{width:520px;height:640px}
+#s2 .pa .dk{position:absolute;left:46px;top:50px;font-size:34px;font-weight:700}
+#s2 .pa .dt{position:absolute;left:46px;top:96px;font-size:96px;font-weight:800}
+#s2 .ds{position:absolute;font-size:34px;line-height:1.4;font-weight:600;color:var(--iv)}
+#s2 .np{width:540px;height:700px;background-color:#cfc5aa;padding:44px 40px}
+#s2 .np .t{font-size:62px;font-weight:800;border-bottom:4px double rgba(42,36,24,.7);padding-bottom:14px}
+#s2 .np .it{font-size:42px;font-weight:800;margin-top:42px;line-height:1.25}
+#s2 .np .vs{font-size:28px;font-weight:700;margin-top:26px;color:#6b4c22}
+#s2 .np .cl{height:150px;margin-top:24px;background:repeating-linear-gradient(180deg,rgba(42,36,24,.4) 0 3px,transparent 3px 28px);opacity:.55}
+#s2 .gm{width:500px;height:620px;padding:52px 46px}
+#s2 .gm .t{font-size:54px;font-weight:800;line-height:1.15;margin:18px 0 30px}
+#s2 .gm p{font-size:34px;line-height:1.45;font-weight:600}
+#s2 .pre{left:140px;top:1180px;width:1640px}
+#s2 .pre .row{display:flex;gap:48px;align-items:baseline;margin-top:34px}
+#s2 .pre .nm{font-size:64px;font-weight:800;flex:0 0 200px}
+#s2 .pre .row p{font-size:42px;line-height:1.4;font-weight:500}
+</style>
+<section class="sc" id="s2">
+  <div class="ly hd h r r-up" data-s="0">연구 방법</div>
+  <div class="ly paper pa r r-z df" data-s="0" data-z="-260" data-ry="8" style="left:150px;top:240px;--dl:.25s;--lt:250px"><div class="dk mj">조선물산장려회</div><div class="dt mj">취지서</div><div class="lines"></div></div>
+  <div class="ly ds r r-up df" data-s="1" data-until="1" data-z="-260" style="left:160px;top:905px;width:520px">당시 사람들이 <span class="em">어떤 물건을 쓰도록</span> 권했는지 확인</div>
+  <div class="ly paper np r r-z df mj" data-s="0" data-z="0" style="left:690px;top:180px;--dl:.45s"><div class="t">당시 신문 기록</div><div class="it">모자 공장의<br>판매 사례</div><div class="vs">와 비교한 기록</div><div class="it">무명값</div><div class="cl"></div></div>
+  <div class="ly ds r r-up df" data-s="2" data-until="2" style="left:700px;top:905px;width:540px">판매가 늘어난 사례와 <span class="em">가격이 오른 기록</span>을 나란히 놓고 비교</div>
+  <div class="ly glass gm r r-z df" data-s="0" data-z="-160" data-ry="-8" style="left:1300px;top:250px;--dl:.65s"><span class="lab">직접 만든 게임</span><div class="t">「물산 장려 운동의 역사」</div><p>조만식이 되어 평양에서 운동을 시작한다. 홍보와 생산에 자금을 쓰는 선택을 <span class="em">청년단체의 활동</span>과 <span class="em">토산품 가격 변화</span>에 비추어 살펴봄</p></div>
+  <div class="ly pre" data-s="4">
+    <div class="lab r r-up" data-s="4">선행 연구</div>
+    <div class="row r r-up" data-s="4" style="--dl:.2s"><div class="nm">이승현</div><p>조만식이 평양에서 조선인 상공업을 키우기 위해 한 활동</p></div>
+    <div class="row r r-up" data-s="4" style="--dl:.45s"><div class="nm">윤덕영</div><p>운동의 전국 확산에 조선청년회연합회가 큰 역할을 했고, 일부 사회주의자도 참여</p></div>
+  </div>
+</section>
+
+<!-- ═════════ 3 역사적 배경 ═════════ -->
+<style>
+#s3 .t31{left:140px;top:150px;font-size:150px;font-weight:800;letter-spacing:-.04em}
+#s3 .t32{left:150px;top:360px;width:840px;font-size:46px;line-height:1.4;font-weight:600}
+#s3 .t33{left:150px;top:520px;font-size:72px;font-weight:800;color:var(--e2)}
+#s3 .law{left:1070px;top:580px;width:800px}
+#s3 .law b{display:block;font-size:76px;font-weight:800;letter-spacing:-.03em}
+#s3 .law p{font-size:36px;line-height:1.4;margin-top:12px;color:rgba(245,243,235,.85)}
+#s3 .br{top:880px;width:820px}
+#s3 .br .lab{display:block;margin-bottom:10px}
+#s3 .br p{font-size:44px;font-weight:700;line-height:1.3}
+#s3 .fin{left:150px;top:1130px;width:1640px}
+#s3 .fin p{font-size:42px;font-weight:600}
+#s3 .fin b{display:block;font-size:130px;font-weight:800;letter-spacing:-.04em;margin-top:6px}
+</style>
+<section class="sc" id="s3">
+  <div class="ly t31 mj r r-bl" data-s="0">3·1 운동 이후</div>
+  <div class="ly t32 r r-up" data-s="0" style="--dl:.5s">교육과 산업을 발전시켜 독립에 필요한 힘을 기르자</div>
+  <div class="ly t33 r r-mask" data-s="0" style="--dl:1s">실력 양성 운동</div>
+  <div class="ly law r r-up" data-s="1" style="--dl:.5s"><b>회사령 폐지</b><p>회사를 세울 때 조선 총독의 허가를 받도록 한 규정이 사라졌다</p></div>
+  <div class="ly br r r-l df" data-s="2" data-z="-80" style="left:150px"><span class="lab">조선인에게는</span><p>회사를 세우기 쉬워졌다</p></div>
+  <div class="ly br r r-rt df" data-s="2" data-z="-80" style="left:1070px;--dl:.3s"><span class="lab" style="color:var(--g2)">일본 기업에게도</span><p>많은 자본을 들고 조선에 진출하기 쉬워졌다</p></div>
+  <div class="ly fin" data-s="3"><p class="r r-up" data-s="3">일본 기업과 경쟁해야 했던 조선인 기업을 돕기 위해</p><b class="chs" data-s="3" data-dl=".4s">토산품을 <span class="au">사서 쓰자</span></b></div>
+</section>
+
+<!-- ═════════ 4 운동의 시작 ═════════ -->
+<style>
+#s4 .hd{left:140px;top:100px;font-size:84px}
+#s4 .strip{left:-1400px;top:640px;width:6600px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent 0,var(--e1) 8%,var(--e2) 30%,var(--g1) 55%,var(--e2) 75%,var(--e1) 92%,transparent);box-shadow:0 0 30px rgba(16,185,129,.6)}
+#s4 .dot,#s5 .dot{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--g2),var(--g1) 45%,var(--g0));box-shadow:0 0 0 10px rgba(212,175,55,.15),0 0 40px rgba(245,227,163,.7)}
+#s4 .nd{top:700px}
+#s4 .nd .pl{font-size:76px;font-weight:800}
+#s4 .nd .lab{display:block;margin:10px 0 6px}
+#s4 .nd p{font-size:38px;line-height:1.4;font-weight:600}
+#s4 .nd .s{margin-top:16px}
+#s4 .yr2{left:1180px;top:430px;font-size:150px;font-weight:800;letter-spacing:-.04em}
+</style>
+<section class="sc" id="s4">
+  <div class="ly hd h r r-up" data-s="0">운동의 시작</div>
+  <div class="ly strip r r-mask" data-s="0" style="--du:2.4s"></div>
+  <div class="ly dot r r-sc" data-s="0" style="left:382px;top:625px;--dl:.6s"></div>
+  <div class="ly nd r r-up" data-s="0" style="left:300px;width:760px;--dl:.8s"><div class="pl">평양</div><span class="lab">자작자급</span><p>필요한 물건을 스스로 만들어 쓰자</p><p class="s">조만식 등이 물산 장려 단체를 만들자고 제안</p></div>
+  <div class="ly dot r r-sc" data-s="1" style="left:1182px;top:625px"></div>
+  <div class="ly yr2 au r r-dn" data-s="1" style="--dl:.15s">1922. 6</div>
+  <div class="ly nd r r-up" data-s="1" style="left:1180px;width:680px;--dl:.35s"><div class="pl">창립총회</div><span class="lab">회장 조만식</span><p>조선인 중소 상공업을 키우는 데 앞장섰다</p></div>
+</section>
+
+<!-- ═════════ 5 운동의 전개 ═════════ -->
+<style>
+#s5 .yr{font-size:120px;font-weight:800;letter-spacing:-.04em;top:450px}
+#s5 .nd{top:700px}
+#s5 .nd p{font-size:38px;line-height:1.38;font-weight:600}
+#s5 .nd .s{margin-top:16px;font-size:32px}
+#s5 .ct{left:560px;width:800px;text-align:center}
+#s5 .spr{left:1150px;top:40px;width:900px;height:1000px}
+#s5 .spr circle{fill:var(--e2)}
+#s5 .spr .k{fill:var(--g2)}
+#s5 .spr line{stroke:rgba(16,185,129,.35);stroke-width:2}
+#s5 .nat{left:1180px;top:960px;white-space:nowrap;font-size:54px;font-weight:800;color:var(--e2)}
+</style>
+<section class="sc" id="s5">
+  <div class="ly dot r r-sc" data-s="0" style="left:282px;top:625px"></div>
+  <div class="ly yr au r r-dn" data-s="0" style="left:110px">1922 가을</div>
+  <div class="ly nd r r-up" data-s="0" style="left:110px;width:640px;--dl:.3s"><p>일본 상품에 붙는 관세가 사라질 수 있다는 소식</p><p class="s em">값싼 일본 상품이 더 많이 들어올 것이라는 우려</p></div>
+  <div class="ly dot r r-sc" data-s="1" style="left:942px;top:625px"></div>
+  <div class="ly ct r r-up" data-s="1" style="top:560px;font-size:34px;font-weight:600;color:var(--e2)">조선청년회연합회 표어 공모</div>
+  <div class="ly ct nd r r-up" data-s="1" style="--dl:.6s"><p style="font-size:40px">그해 말 뽑힌 표어</p></div>
+  <svg class="ly spr r" data-s="2" data-z="-300" viewBox="0 0 900 1000" id="sprSvg" style="--du:.6s"></svg>
+  <div class="ly dot r r-sc" data-s="2" style="left:1602px;top:625px"></div>
+  <div class="ly yr au r r-dn" data-s="2" style="left:1420px">1923. 1</div>
+  <div class="ly nd r r-up" data-s="2" style="left:1420px;width:480px;--dl:.3s"><p>서울에서 조선물산장려회 창립</p><p class="s">강연회와 거리 행진으로 토산품 사용을 권함</p></div>
+  <div class="ly nat r r-mask" data-s="2" style="--dl:1.6s">각 지역 청년회 참여, 전국으로</div>
+</section>
+
+<!-- ═════════ 6 결과 ═════════ -->
+<style>
+#s6 .hd{left:140px;top:100px;font-size:84px}
+#s6 .flow{left:0;top:0;width:1920px;height:1080px}
+#s6 .flow path{fill:none;stroke-width:3;stroke-dasharray:14 18;animation:fl 1.6s linear infinite}
+#s6 .flow .in{stroke:var(--e2)}
+#s6 .flow .out{stroke:var(--g1)}
+#s6 .flow circle{fill:var(--e2)}
+#s6 .flow .o{fill:var(--g1)}
+@keyframes fl{to{stroke-dashoffset:-64}}
+#s6 .t{font-size:44px;font-weight:700;line-height:1.35}
+#s6 .big{left:140px;top:1150px;width:1640px}
+#s6 .big b{display:block;font-size:96px;font-weight:800;line-height:1.12;letter-spacing:-.035em;margin-top:14px}
+</style>
+<section class="sc bf" id="s6">
+  <div class="ly hd h r r-up" data-s="0">운동의 결과</div>
+  <svg class="ly flow" viewBox="0 0 1920 1080" id="flowSvg"></svg>
+  <div class="ly lab r r-l" data-s="0" style="left:120px;top:250px;font-size:36px">지방 청년단체들</div>
+  <div class="ly t r r-up" data-s="0" style="left:120px;top:900px;width:640px;--dl:.5s">지방 청년단체들의 <span class="em">주문</span>이 이어졌다</div>
+  <div class="ly lab r r-rt" data-s="1" style="left:1560px;top:250px;font-size:36px;color:var(--g2)">다른 지역</div>
+  <div class="ly t r r-up" data-s="1" style="left:1160px;top:900px;width:680px;--dl:.4s">주문을 모은 덕분에 <span class="em">다른 지역에도</span> 모자를 팔 수 있었다</div>
+  <div class="ly big" data-s="2"><span class="lab r r-up" data-s="2">소비자에게는</span><b class="chs" data-s="2" data-dl=".2s" data-st="30ms">평소에 필요한 물건을 사는 일이 <span class="em">민족운동에 참여하는 길</span>이 되었다</b></div>
+</section>
+
+<!-- ═════════ 7 한계 ═════════ -->
+<style>
+#s7 .hd{left:140px;top:90px;font-size:84px}
+#s7 .cn{left:150px;width:900px;padding-left:56px}
+#s7 .cn::before{content:"";position:absolute;left:0;top:14px;width:22px;height:22px;border-radius:50%;border:3px solid rgba(245,243,235,.5)}
+#s7 .cn b{display:block;font-size:46px;font-weight:800;line-height:1.25}
+#s7 .cn p{font-size:36px;line-height:1.35;margin-top:6px;color:rgba(245,243,235,.8);font-weight:500}
+#s7 .rail{left:160px;top:270px;width:2px;height:420px;background:linear-gradient(180deg,rgba(245,243,235,.4),rgba(245,243,235,.05))}
+#s7 .cool{left:150px;top:760px}
+#s7 .cool b{font-size:100px;font-weight:800;letter-spacing:-.04em;display:block}
+#s7 .cool p{font-size:56px;font-weight:700;margin-top:4px}
+#s7 .dh{left:140px;top:1120px;font-size:64px}
+#s7 .side{top:1240px;width:780px}
+#s7 .side p{font-size:44px;line-height:1.38;font-weight:700;margin-top:14px}
+#s7 .seam{left:958px;top:1240px;width:4px;height:300px;background:linear-gradient(180deg,transparent,var(--e2),transparent);box-shadow:0 0 30px var(--e2)}
+</style>
+<section class="sc bf" id="s7">
+  <div class="ly hd h r r-up" data-s="0">운동의 한계</div>
+  <div class="ly rail r r-maskv" data-s="0" style="--du:2s"></div>
+  <div class="ly cn r r-l" data-s="0" style="top:250px;--dl:.2s"><b>자본과 설비가 부족한 공장</b><p>주문이 늘어도 생산량을 바로 늘리기 어려웠다</p></div>
+  <div class="ly cn r r-l" data-s="0" style="top:420px;--dl:.8s"><b>무명을 찾는 사람이 늘자</b><p>일부 상인은 가격을 올렸다</p></div>
+  <div class="ly cn r r-l" data-s="0" style="top:590px;--dl:1.4s"><b>생활비가 빠듯한 가정은</b><p>비싼 무명을 계속 사기 어려웠다</p></div>
+  <div class="ly cool" data-s="1"><b class="au chs" data-s="1">1923년 여름부터</b><p class="r r-mask" data-s="1" style="--dl:.7s;--du:1.6s">운동의 열기가 식기 시작했다</p></div>
+  <div class="ly dh h r r-up" data-s="2">사회주의자들의 논쟁</div>
+  <div class="ly side r r-l" data-s="2" style="left:140px;--dl:.3s"><span class="lab" style="color:#9fb8ae">비판한 쪽</span><p>조선인 기업의 이익이 늘어도 노동자의 생활이 나아진다는 보장은 없다</p></div>
+  <div class="ly seam r r-maskv" data-s="2" style="--dl:.2s"></div>
+  <div class="ly side r r-rt" data-s="2" style="left:1010px;--dl:.6s"><span class="lab">운동에 참여한 쪽</span><p>사회를 바꾸려면 먼저 생산력을 키워야 한다</p></div>
+</section>
+
+<!-- ═════════ 8 게임 공개 ═════════ -->
+<style>
+#s8 .kk{left:0;width:1920px;top:96px;text-align:center;font-size:34px;font-weight:600;color:var(--e2);letter-spacing:.12em}
+#s8 .tt{left:0;width:1920px;top:150px;text-align:center;font-size:112px;white-space:nowrap}
+#s8 .who{left:60px;top:420px;width:380px}
+#s8 .who p{font-size:34px;line-height:1.4;font-weight:600}
+#s8 .who b{display:block;font-size:92px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+#s8 .route{left:460px;top:985px;width:1000px;height:60px}
+#s8 .route i{position:absolute;top:22px;width:16px;height:16px;border-radius:50%;background:var(--e2);box-shadow:0 0 16px var(--e2)}
+#s8 .route .ln{position:absolute;left:0;right:0;top:29px;height:2px;background:linear-gradient(90deg,var(--e2),var(--g1))}
+#s8 .route span{position:absolute;top:-30px;font-size:30px;font-weight:700}
+#s8 .rt2{left:460px;top:1040px;width:1000px;text-align:center;font-size:30px;font-weight:600;color:rgba(245,243,235,.8)}
+#s8 .chq{left:1490px;top:380px;width:380px;font-size:32px;font-weight:600;line-height:1.4}
+#s8 .chq b{color:var(--g2)}
+#s8 .pill{left:1500px;width:360px;padding:22px 30px;border-radius:999px;font-size:40px;font-weight:800}
+#s8 .met{left:300px;top:1160px;width:1320px}
+#s8 .mr{display:flex;align-items:center;gap:30px;margin-top:26px}
+#s8 .mr span{flex:0 0 300px;font-size:40px;font-weight:700}
+#s8 .mr .bar{flex:1;height:24px;border-radius:12px;background:rgba(245,243,235,.1);position:relative;overflow:hidden}
+#s8 .mr .bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--e0),var(--e2));transform-origin:0 50%;scale:0 1;transition:scale 2.2s var(--ez)}
+#s8 .met.on .mr .bar i{scale:var(--f) 1}
+#s8 .mr .tg{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--g2);box-shadow:0 0 12px var(--g1)}
+#s8 .win{left:300px;top:1500px;width:1320px;font-size:42px;font-weight:700;line-height:1.4}
+#s8 .cta{left:760px;top:1000px;width:400px;height:96px;border-radius:999px;border:0;font-size:40px;font-weight:800;line-height:1;font-family:inherit;color:#1a1305;background:linear-gradient(100deg,var(--g0),var(--g2) 50%,var(--g1));pointer-events:auto;cursor:pointer;box-shadow:0 20px 60px -10px rgba(212,175,55,.6)}
+</style>
+<section class="sc" id="s8">
+  <div class="ly kk r r-bl" data-s="0" style="--dl:.4s">직접 만든 역사 체험 게임</div>
+  <div class="ly tt h chs" data-s="0" data-dl=".8s" data-st="55ms">「물산 장려 운동의 역사」</div>
+  <div class="ly who" data-s="1"><p class="r r-up" data-s="1">플레이어는</p><b class="r r-up" data-s="1" style="--dl:.2s">조만식</b><p class="r r-up" data-s="1" style="--dl:.4s">이 되어 평양에서 운동을 시작한다</p></div>
+  <div class="ly route r r-mask" data-s="1" data-until="2" style="--dl:.5s;--du:1.8s"><div class="ln"></div><span style="left:-20px">평양</span><span style="right:-20px">경성</span></div>
+  <div class="ly rt2 r r-up" data-s="1" data-until="2" style="--dl:1.2s">일곱 단계, 단계마다 제한 시간 안에 목표 달성</div>
+  <div class="ly chq r r-up" data-s="2">첫 단계 평양은 <b>3분 20초</b>. 한정된 자금으로 무엇부터 할까</div>
+  <div class="ly pill glass r r-rt df" data-s="2" data-z="60" style="top:560px;--dl:.2s">운동 홍보</div>
+  <div class="ly pill glass r r-rt df" data-s="2" data-z="-40" style="top:670px;--dl:.35s">상품 할인</div>
+  <div class="ly pill glass r r-rt df" data-s="2" data-z="40" style="top:780px;--dl:.5s">생산량 증가</div>
+  <div class="ly pill glass r r-rt df" data-s="2" data-z="-60" style="top:890px;--dl:.65s">품질 향상</div>
+  <div class="ly met r r-up" data-s="3" id="met"><span class="lab">세 수치가 모두 목표에 닿아야 한다</span>
+    <div class="mr"><span>토산품 소비율</span><div class="bar"><i style="--f:.74"></i><b class="tg" style="left:68%"></b></div></div>
+    <div class="mr"><span>운동 확산율</span><div class="bar"><i style="--f:.82;transition-delay:.25s"></i><b class="tg" style="left:72%"></b></div></div>
+    <div class="mr"><span>공급 충족률</span><div class="bar"><i style="--f:.9;transition-delay:.5s"></i><b class="tg" style="left:85%"></b></div></div>
+    <div class="note" style="margin-top:18px">목표선 위치는 설명을 위한 그림이며 게임의 실제 수치가 아님</div>
+  </div>
+  <div class="ly win r r-up" data-s="3" style="--dl:.6s">목표에 도달한 상태를 <span class="au">10초</span> 동안 유지하면 승리. 시민들은 가격과 품질, 재고를 보고 스스로 물건을 고른다.</div>
+  <button class="ly cta r r-sc" data-s="4" id="ctaRun">게임 실행</button>
+</section>
+
+<!-- ═════════ 9 게임과 역사 ═════════ -->
+<style>
+#s9 .hd{left:860px;top:100px;font-size:76px}
+#s9 .chd{top:240px;font-size:36px;font-weight:800}
+#s9 .row{left:860px;width:1000px;display:grid;grid-template-columns:1fr 1fr;gap:60px}
+#s9 .row p{font-size:36px;line-height:1.38;font-weight:600}
+#s9 .row p+p{color:var(--g2)}
+#s9 .seam{left:1358px;top:240px;width:3px;height:760px;background:linear-gradient(180deg,transparent,rgba(245,227,163,.7),transparent)}
+</style>
+<section class="sc" id="s9">
+  <div class="ly hd h r r-up" data-s="0">게임과 실제 역사</div>
+  <div class="ly chd em r r-up" data-s="0" style="left:860px;--dl:.2s">게임에서는</div>
+  <div class="ly chd r r-up" data-s="0" style="left:1420px;color:var(--g2);--dl:.35s">실제 역사에서는</div>
+  <div class="ly seam r r-maskv" data-s="0" style="--du:1.8s"></div>
+  <div class="ly row r r-up" data-s="0" style="top:320px;--dl:.6s"><p>토산품이 얼마 남지 않았을 때 할인하면 손님이 몰려 물건이 더 빨리 떨어진다</p><p>무명을 찾는 사람이 늘었을 때 공급이 부족해 가격이 올랐다</p></div>
+  <div class="ly row r r-up" data-s="1" style="top:540px"><p>생산량 증가를 누르면 재고는 바로 늘지만 생산 능력은 서서히 높아진다</p><p>공장이 생산량을 늘리려면 돈과 시간이 필요했다</p></div>
+  <div class="ly row r r-up" data-s="2" style="top:760px"><p>공급 위기가 심해지면 시간이 남아 있어도 패배한다</p><p>가격이 오르자 생활비가 빠듯한 가정은 토산품을 계속 사기 어려웠다</p></div>
+</section>
+
+<!-- ═════════ 10 의미와 한계 ═════════ -->
+<style>
+#s10 .hd{left:140px;top:90px;font-size:72px;width:1700px}
+#s10 .tube{top:270px;width:170px;height:560px;border-radius:85px;overflow:hidden}
+#s10 .tube i{position:absolute;left:14px;right:14px;bottom:14px;height:calc(var(--f)*532px);border-radius:72px;background:linear-gradient(0deg,var(--e0),var(--e2));scale:1 0;transform-origin:50% 100%;transition:scale 2.4s var(--dl,0s) var(--sp)}
+#s10 .tube.on i{scale:1 1}
+#s10 .tl{top:860px;width:300px;text-align:center;font-size:36px;font-weight:800}
+#s10 .ex{left:830px;top:290px;width:960px}
+#s10 .ex p{font-size:46px;font-weight:700;line-height:1.35;margin-bottom:26px}
+#s10 .ex .s{font-size:36px;margin-top:20px;font-weight:500}
+#s10 .sp{top:1150px;width:800px}
+#s10 .sp p{font-size:52px;font-weight:800;line-height:1.28;margin-top:16px}
+</style>
+<section class="sc" id="s10">
+  <div class="ly hd h r r-up" data-s="0">게임을 활용한 탐구의 의미와 한계</div>
+  <div class="ly tube glass r r-z df" data-s="0" data-z="-80" style="left:230px;--f:.86;--dl:.6s"><i></i></div>
+  <div class="ly tube glass r r-z df" data-s="0" data-z="-80" style="left:520px;--f:.34;--dl:1.1s"><i style="background:linear-gradient(0deg,#5f4520,var(--g1))"></i></div>
+  <div class="ly tl r r-up" data-s="0" style="left:165px;--dl:.4s">운동 확산율<span class="s" style="display:block;font-size:28px;font-weight:600">홍보로 오른다</span></div>
+  <div class="ly tl r r-up" data-s="0" style="left:455px;--dl:.6s;color:var(--g2)">토산품 소비율<span class="s" style="display:block;font-size:28px;font-weight:600">실제로 사야 오른다</span></div>
+  <div class="ly ex" data-s="0"><p class="r r-up" data-s="0" style="--dl:.8s">홍보 버튼을 누르면 운동 확산율이 올라간다.</p><p class="r r-up" data-s="0" style="--dl:1.2s">하지만 시민이 실제로 토산품을 사야 <span class="au">소비율</span>도 올라간다.</p><p class="s r r-up" data-s="0" style="--dl:1.6s">운동에 공감하는 사람도 가격이 부담스럽거나 물건이 없으면 수입품을 고를 수 있어서 두 수치를 따로 두었다.</p><div class="note r" data-s="0" style="--dl:2s">막대 높이는 개념을 보여 주는 그림</div></div>
+  <div class="ly sp r r-l" data-s="1" style="left:140px"><span class="lab">게임에서는</span><p>제한 시간과 승리 조건은 게임을 위해 정한 규칙</p></div>
+  <div class="ly sp r r-rt" data-s="1" style="left:1000px;--dl:.3s"><span class="lab" style="color:var(--g2)">실제 운동의 성과는</span><p>당시의 판매 기록과 물가를 근거로 판단</p></div>
+</section>
+
+<!-- ═════════ 11 결론 ═════════ -->
+<style>
+#s11 .c{left:260px;width:1400px;text-align:center}
+#s11 .c1{top:300px;font-size:72px;font-weight:800;line-height:1.18;letter-spacing:-.03em}
+#s11 .c2{left:360px;width:1200px;top:540px;font-size:36px;font-weight:600;line-height:1.4;color:rgba(245,243,235,.8)}
+#s11 .c3{top:700px;left:110px;width:1700px}
+#s11 .c3 p{font-size:54px;font-weight:700}
+#s11 .c3 b{display:block;font-size:88px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-top:6px}
+</style>
+<section class="sc" id="s11">
+  <div class="ly c lab r r-bl" data-s="0" style="top:230px">탐구 결과</div>
+  <div class="ly c c1 chs" data-s="0" data-dl=".3s" data-st="28ms">함께 주문하고 함께 사는 일이<br>조선인 산업을 돕는 방법이 되었다</div>
+  <div class="ly c c2 r r-up" data-s="1">주문은 한꺼번에 늘어도 생산을 늘리려면 돈과 시간이 필요했고,<br>그사이 오른 가격에 생활비가 빠듯한 가정은 토산품을 계속 사기 어려웠다</div>
+  <div class="ly c c3" data-s="2"><p class="r r-up" data-s="2">운동이 확산될수록</p><b class="chs" data-s="2" data-dl=".5s" data-st="50ms">물건을 <span class="au">충분히 공급하는 일</span>이 중요했다</b></div>
+</section>
+
+<!-- ═════════ 12 참고문헌 ═════════ -->
+<style>
+#s12 .hd{left:140px;top:110px;font-size:96px}
+#s12 .refs{left:140px;top:270px;width:1640px}
+#s12 .rf{margin-bottom:34px}
+#s12 .rf p{font-size:31px;line-height:1.42;font-weight:600}
+#s12 .rf a{display:block;font-size:22px;color:#6fd3ad;text-decoration:none;pointer-events:auto;word-break:break-all;line-height:1.5}
+#s12 .nt{left:140px;top:960px;width:1300px;font-size:24px;line-height:1.5;color:rgba(245,243,235,.6)}
+#s12 .me{left:1500px;top:975px;width:280px;text-align:right;font-size:32px;font-weight:700}
+</style>
+<section class="sc" id="s12">
+  <div class="ly hd h r r-up" data-s="0">참고문헌</div>
+  <div class="ly refs" data-s="0">
+    <div class="rf r r-up" data-s="0" style="--dl:.2s"><p>국사편찬위원회 편, 2001, 『신편 한국사』 49, 민족운동의 분화와 대중운동, 「물산장려운동」 중 가. 배경 및 나. 전개, 주 37~44, 60~64 관련 본문.</p><a href="https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_049_0020_0010_0010_0040_0010" target="_blank" rel="noopener">contents.history.go.kr/mobile/nh/view.do?levelId=nh_049_0020_0010_0010_0040_0010</a><a href="https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_049_0020_0010_0010_0040_0020" target="_blank" rel="noopener">contents.history.go.kr/mobile/nh/view.do?levelId=nh_049_0020_0010_0010_0040_0020</a></div>
+    <div class="rf r r-up" data-s="0" style="--dl:.35s"><p>국사편찬위원회, 연도 미표기, 「물산장려운동」, 『우리역사넷』 한국사 연대기, 조선청년회연합회의 활동 및 물산 장려 논쟁 부분.</p><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i401800" target="_blank" rel="noopener">contents.history.go.kr/mobile/kc/view.do?levelId=kc_i401800</a></div>
+    <div class="rf r r-up" data-s="0" style="--dl:.5s"><p>윤덕영, 2019, 「1920년대 전반 조선물산장려운동 주도세력의 사회운동론과 서구 사회주의 사상과의 비교 – ‘국내상해파’와 조선청년회연합회를 중심으로 –」, 『동방학지』 제187집, 연세대학교 국학연구원, 1~41쪽. 국문 초록 참조.</p><a href="https://doi.org/10.17788/dbhc.2019..187.001" target="_blank" rel="noopener">doi.org/10.17788/dbhc.2019..187.001</a></div>
+    <div class="rf r r-up" data-s="0" style="--dl:.65s"><p>이승현, 1994, 「해방직후 북한우익의 노선과 활동」, 『국사관논총』 제54집, 국사편찬위원회, 176~178쪽.</p><a href="https://db.history.go.kr/diachronic/level.do?levelId=kn_054_0060_0020_0010" target="_blank" rel="noopener">db.history.go.kr/diachronic/level.do?levelId=kn_054_0060_0020_0010</a></div>
+  </div>
+  <div class="ly nt r r-up" data-s="0" style="--dl:.9s">화면 속 취지서·신문 그래픽은 보고서 내용을 바탕으로 다시 그린 것으로, 실제 원본 자료의 이미지가 아니다. 게임의 시간, 목표, 수치는 게임을 위해 정한 규칙이다.</div>
+  <div class="ly me r r-up" data-s="0" style="--dl:1s">1421 이주영</div>
+</section>
+
+<!-- ═════════ 장면을 넘나드는 오브젝트 ═════════ -->
+<style>
+.actor{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform,opacity}
+.actor .ai{position:absolute;left:0;top:0;translate:-50% -50%;white-space:nowrap}
+#aYear .ai{font-size:300px;font-weight:800;letter-spacing:-.05em;line-height:1}
+#aSlogan .ai{font-size:150px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--iv);text-shadow:0 0 50px rgba(16,185,129,.35)}
+#aFac .ai{width:380px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#aFac b{font-size:68px;font-weight:800}
+#aArrow .ai{width:560px;height:440px}
+#aArrow svg{width:100%;height:100%;overflow:visible}
+#aArrow .tx{position:absolute;left:30px;top:20px;font-size:44px;font-weight:800;color:var(--g2)}
+#aArrow .nt{position:absolute;left:30px;top:80px}
+#aDev .ai{width:1000px;height:562px;padding:18px}
+#devIn{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:rgba(5,5,5,.55)}
+#devIn iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#000}
+#devSch{position:absolute;inset:0;padding:40px 46px}
+#devSch .tp{font-size:24px;font-weight:700;color:rgba(245,243,235,.55)}
+#devSch .m3{display:flex;gap:26px;margin-top:22px}
+#devSch .m3 div{flex:1;font-size:26px;font-weight:700}
+#devSch .m3 i{display:block;height:14px;border-radius:7px;margin-top:10px;background:linear-gradient(90deg,var(--e1),var(--e2) 70%,rgba(245,243,235,.12) 70%)}
+#devSch .mid{position:absolute;left:46px;right:46px;top:200px;bottom:150px;border-radius:18px;border:2px dashed rgba(245,243,235,.18);display:flex;align-items:center;justify-content:center;text-align:center;font-size:28px;line-height:1.5;color:rgba(245,243,235,.6);padding:20px}
+#devSch .b4{position:absolute;left:46px;right:46px;bottom:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#devSch .b4 span{height:84px;border-radius:16px;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.45);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+</style>
+<div class="actor" id="aYear"><div class="ai au">1920</div></div>
+<div class="actor" id="aSlogan"><div class="ai mj chs" data-st="90ms">내 살림 내 것으로</div></div>
+<div class="actor" id="aFac"><div class="ai glass"><span class="lab">경성</span><b>모자 공장</b></div></div>
+<div class="actor" id="aArrow"><div class="ai"><svg viewBox="0 0 560 440"><defs><linearGradient id="arG" x1="0" x2="1"><stop offset="0" stop-color="#6b4c22"/><stop offset="1" stop-color="#F5E3A3"/></linearGradient></defs><path id="arP" d="M20 400 L120 370 L180 380 L260 300 L320 310 L400 190 L450 200 L530 60" fill="none" stroke="url(#arG)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M490 56 L536 52 L528 98" fill="none" stroke="#F5E3A3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tx">무명값</div><div class="note nt">값이 오른 흐름을 나타낸 그림</div></div></div>
+<div class="actor" id="aDev"><div class="ai glass"><div id="devIn"><div id="devSch"><div class="tp">게임 구성 요약도 · 게임 파일을 불러오면 실제 화면이 이 자리에 나온다</div><div class="m3"><div>토산품 소비율<i></i></div><div>운동 확산율<i></i></div><div>공급 충족률<i></i></div></div><div class="mid">평양에서 경성까지 일곱 단계<br>시민들은 가격, 품질, 재고를 보고 스스로 물건을 고른다</div><div class="b4"><span>운동 홍보</span><span>상품 할인</span><span>생산량 증가</span><span>품질 향상</span></div></div></div></div></div>
+
+</div></div></div></div>
+
+<!-- ═════════ 발표 조작 ═════════ -->
+<style>
+#prog{position:fixed;left:0;right:0;bottom:0;height:4px;background:rgba(245,243,235,.08);z-index:20;pointer-events:none}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--e1),var(--e2),var(--g1));transition:width .8s var(--ez)}
+#ui{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:21;display:flex;align-items:center;gap:8px;padding:8px;border-radius:999px;background:rgba(16,20,18,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px -10px rgba(0,0,0,.6);transition:opacity .5s,translate .5s var(--ez)}
+#ui.hide{opacity:0;translate:-50% 30px;pointer-events:none}
+#ui button,.pb{font-size:15px;font-weight:600;line-height:1;font-family:inherit;color:var(--iv);background:rgba(245,243,235,.07);border:0;border-radius:999px;height:44px;padding:0 18px;cursor:pointer;white-space:nowrap}
+#ui button:hover,.pb:hover{background:rgba(16,185,129,.25)}
+#ui button:focus-visible,.pb:focus-visible{outline:2px solid var(--e2)}
+#ui .nm{min-width:150px;text-align:center;font-size:15px;font-weight:700;padding:0 6px}
+#ui .nm small{display:block;font-size:12px;color:rgba(245,243,235,.55);font-weight:600;margin-top:3px}
+#ui #bNext{background:var(--e1)}
+.pan{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(5,5,5,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pan[hidden]{display:none}
+.pin{width:min(980px,92vw);max-height:88vh;overflow:auto;padding:34px;border-radius:28px;background:rgba(24,26,25,.92);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 90px -20px #000}
+.pin h2{font-size:26px;font-weight:800;margin-bottom:18px}
+#mList{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#mList button{text-align:left;height:auto;padding:16px 18px;border-radius:18px;font-size:17px;font-weight:700;line-height:1.3}
+#mList button small{display:block;color:var(--e2);font-size:13px;margin-bottom:4px}
+#mList button.cur{background:rgba(16,185,129,.28)}
+.prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;font-size:15px;color:rgba(245,243,235,.75)}
+.prow .on{background:var(--e1)}
+.keys{margin-top:18px;font-size:13px;line-height:1.7;color:rgba(245,243,235,.5)}
+#start{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12vh;cursor:pointer;transition:opacity .8s}
+#start p{font-size:clamp(15px,1.6vw,22px);font-weight:600;color:rgba(245,243,235,.75);animation:bl 2.4s ease-in-out infinite}
+#start small{margin-top:10px;font-size:13px;color:rgba(245,243,235,.4)}
+@keyframes bl{50%{opacity:.35}}
+#game{position:fixed;inset:0;z-index:40;background:#000}
+#game[hidden]{display:none}
+#game iframe{width:100%;height:100%;border:0}
+#gBack{position:fixed;left:14px;top:14px;z-index:41;opacity:.55}
+#gBack:hover{opacity:1}
+#rot{position:fixed;left:50%;top:16px;translate:-50% 0;z-index:22;font-size:14px;padding:10px 16px;border-radius:999px;background:rgba(16,20,18,.8);display:none}
+@media (orientation:portrait){#rot{display:block}}
+</style>
+<div id="prog"><i></i></div>
+<div id="ui" class="hide">
+  <button id="bPrev" aria-label="이전">‹ 이전</button>
+  <div class="nm" id="uiName"></div>
+  <button id="bSkip">애니메이션 건너뛰기</button>
+  <button id="bMenu">장면 선택</button>
+  <button id="bFs">전체 화면</button>
+  <button id="bNext" aria-label="다음">다음 ›</button>
+</div>
+<div id="start"><p>화면을 누르면 발표가 시작된다</p><small>전체 화면으로 바뀐다 · 키보드 → / 스페이스, 터치는 화면 오른쪽 누르기</small></div>
+<div class="pan" id="menu" hidden><div class="pin">
+  <h2>장면 선택</h2>
+  <div id="mList"></div>
+  <div class="prow">화질·성능 <button class="pb" data-q="-1">자동</button><button class="pb" data-q="3">높음</button><button class="pb" data-q="2">보통</button><button class="pb" data-q="1">낮음</button><span id="qNow"></span></div>
+  <div class="prow">게임 <button class="pb" id="mGame">게임 실행</button><label class="pb" style="display:inline-flex;align-items:center">게임 파일 바꾸기<input type="file" id="gFile2" accept=".html,.htm,text/html" hidden></label><span id="gNow"></span></div>
+  <div class="keys">다음: → 스페이스 PageDown Enter · 이전: ← PageUp · 처음/끝: Home End · 건너뛰기: S · 장면 선택: M · 전체 화면: F<br>터치: 화면 오른쪽 누르기 다음, 왼쪽 누르기 이전, 좌우로 밀기, 아래쪽을 누르면 조작 막대</div>
+  <div class="prow"><button class="pb" id="mClose">닫기</button></div>
+</div></div>
+<div class="pan" id="gpick" hidden><div class="pin" style="width:min(640px,92vw)">
+  <h2>게임 파일 불러오기</h2>
+  <p style="font-size:16px;line-height:1.6;color:rgba(245,243,235,.8)">「물산 장려 운동의 역사.html」 파일을 골라 주세요. 한 번 불러오면 이 기기의 브라우저에 저장되어 다음에는 바로 실행된다.</p>
+  <div class="prow"><label class="pb" style="display:inline-flex;align-items:center;background:var(--e1)">파일 고르기<input type="file" id="gFile" accept=".html,.htm,text/html" hidden></label><button class="pb" id="gpClose">닫기</button></div>
+</div></div>
+<div id="game" hidden><button class="pb" id="gBack">‹ 발표로 돌아가기</button></div>
+<div id="rot">가로 화면에서 가장 잘 보인다</div>
+
+<script>
+{
+/* ───────────── 기본 ───────────── */
+const P = 1600, D = Math.PI / 180;
+const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
+const root = document.documentElement;
+
+/* ───────────── 행렬 (CSS matrix3d와 같은 열 우선 순서) ───────────── */
+function mul(a, b) { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; }
+const Tm = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+const RXm = a => { const c = Math.cos(a * D), s = Math.sin(a * D); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; };
+const RYm = a => { const c = Math.cos(a * D), s = Math.sin(a * D); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; };
+const RZm = a => { const c = Math.cos(a * D), s = Math.sin(a * D); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; };
+const ap = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
+
+/* ───────────── 장면 정의: 위치, 조명, 단계별 카메라, 들어오는 방식 ─────────────
+   cams: 단계별 카메라 (ox/oy 팬, d 거리, ry/rx 회전, fz 초점 깊이)
+   enter: dur 시간, arc 중간에 뒤로 빠지는 거리, crane 상하, roll 기울기, tilt 끄덕임, dark 암전 */
+const S = [
+  { t: '오프닝', p: { x: 0, y: 0, z: 0, ry: 0 }, mood: { em: .95, au: .7, light: [-520, -420, -500] }, cams: [{ d: 60 }] },
+  { t: '탐구 동기와 목적', p: { x: 0, y: 0, z: -3600, ry: 0 }, mood: { em: .75, au: .55, light: [620, -520, -700] }, cams: [{ d: -330, ox: -120, oy: -40 }, { d: 20 }, { d: 200, oy: 50 }], enter: { dur: 2.8, arc: -150, roll: 2.5 } },
+  { t: '연구 방법', p: { rel: 1, x: 0, y: -2600, z: -900, ry: 0 }, mood: { em: .8, au: .5, light: [-760, -460, -600] }, cams: [{ d: 340 }, { ox: -570, d: -150, ry: 7, fz: -260 }, { ox: 10, d: -200, fz: 0 }, { ox: 600, d: -150, ry: -7, fz: -160 }, { oy: 600, d: 120, rx: -5 }], enter: { dur: 2.6, arc: 1100, tilt: -10 } },
+  { t: '역사적 배경', p: { rel: 2, x: 3000, y: 300, z: -1500, ry: -30 }, mood: { em: .6, au: .95, light: [520, -380, -500] }, cams: [{ ox: -380, d: -160, ry: 4 }, { ox: 220, d: -80, ry: -5 }, { d: 200, oy: 90 }, { oy: 440, d: 140 }], enter: { dur: 2.6, arc: 700, roll: -4 } },
+  { t: '운동의 시작', p: { rel: 3, x: 2800, y: 400, z: -2600, ry: -18 }, mood: { em: .85, au: .85, light: [-200, -500, -500] }, cams: [{ ox: -420, d: -100 }, { ox: 520, d: -100 }], enter: { dur: 2.8, arc: -150 } },
+  { t: '운동의 전개', p: { rel: 4, x: 2700, y: 0, z: 0, ry: 0 }, mood: { em: .95, au: .95, light: [300, -520, -500] }, cams: [{ ox: -640, d: -60 }, { ox: 0, d: 60, oy: -40 }, { ox: 640, d: 100 }], enter: { dur: 2.1, arc: 260 } },
+  { t: '운동의 결과', p: { rel: 5, x: 2400, y: 1800, z: -2600, ry: -42 }, mood: { em: 1.15, au: .75, light: [0, -480, -400] }, cams: [{ ox: -260, d: -60 }, { ox: 280, d: -60 }, { oy: 600, d: 120 }], enter: { dur: 2.8, arc: 1400, crane: 500 } },
+  { t: '운동의 한계', p: { rel: 6, x: 0, y: 0, z: 0, ry: 180 }, mood: { em: .32, au: .35, cold: .85, light: [500, -500, -600] }, cams: [{ d: 130, ox: -80 }, { d: 80, oy: 140 }, { oy: 620, d: 100 }], enter: { dur: 3.4, arc: 2200 } },
+  { t: '역사 체험 게임', p: { rel: 7, x: 0, y: 900, z: -4400, ry: 0 }, mood: { em: .4, au: .6, spot: 1, light: [0, -700, -300] }, cams: [{ d: -80, oy: 30 }, { ox: -200, d: -30, ry: 4 }, { ox: 230, d: -30, ry: -4 }, { oy: 540, d: 80 }, { d: 200, oy: 60 }], enter: { dur: 3.2, arc: -250, dark: 1 }, away: 1 },
+  { t: '게임과 실제 역사', p: { rel: 8, x: 0, y: 0, z: 0, ry: 70 }, mood: { em: .75, au: .7, spot: .35, light: [-500, -500, -400] }, cams: [{ ox: 100 }, { ox: 100, oy: 40 }, { ox: 100, oy: 90 }], enter: { dur: 2.6, arc: 1000 }, away: 1 },
+  { t: '탐구의 의미와 한계', p: { rel: 9, x: 2700, y: 0, z: -1400, ry: -28 }, mood: { em: .7, au: .7, light: [-400, -500, -500] }, cams: [{ d: 0 }, { oy: 520, d: 40 }], enter: { dur: 2.4, arc: 600, roll: 3 } },
+  { t: '결론', p: { rel: 10, x: -1400, y: -500, z: -3800, ry: 38 }, mood: { em: 1.05, au: 1, light: [0, -560, -700] }, cams: [{ d: 110 }, { d: 80 }, { d: 150 }], enter: { dur: 3.4, arc: 2600 } },
+  { t: '참고문헌', p: { rel: 11, x: 0, y: -2600, z: -600, ry: 0 }, mood: { em: .5, au: .35, light: [-700, -500, -600] }, cams: [{ d: 0 }], enter: { dur: 2.6, arc: 900, tilt: -8 } },
+];
+S.forEach((s, i) => {
+  const p = s.p; let W;
+  if (p.rel != null) { const q = S[p.rel].W, w = ap(mul(Tm(q.x, q.y, q.z), RYm(q.ry)), p.x, p.y, p.z); W = { x: w[0], y: w[1], z: w[2], ry: q.ry + p.ry }; }
+  else W = { x: p.x, y: p.y, z: p.z, ry: p.ry };
+  s.W = W; s.M = mul(Tm(W.x, W.y, W.z), RYm(W.ry));
+  s.el = $('#s' + i);
+  s.el.style.transform = `translate3d(${W.x}px,${W.y}px,${W.z}px) rotateY(${W.ry}deg)`;
+  s.items = $$('[data-s]', s.el);
+  s.max = Math.max(s.cams.length - 1, ...s.items.map(e => +e.dataset.s));
+  const L = s.mood.light; s.Lw = ap(s.M, L[0], L[1], L[2]);
+});
+
+/* 깊이 레이어: data-z 만큼 뒤로 보내되 크기를 보정해서 패럴랙스만 남긴다 */
+/* (실제 배치는 measure()에서: 화면 위치는 그대로 두고 깊이만 바꿔서, 카메라가 움직일 때만 시차가 생긴다) */
+
+/* ───────────── 글자 분해 ───────────── */
+function split(el) {
+  if (el.dataset.st) el.style.setProperty('--st', el.dataset.st);
+  if (el.dataset.dl) el.style.setProperty('--dl', el.dataset.dl);
+  let i = 0;
+  const walk = (n, au) => {
+    [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        for (const ch of c.textContent) {
+          if (/\s/.test(ch)) { f.appendChild(document.createTextNode(ch)); continue; }
+          const sp = document.createElement('span'); sp.className = au ? 'ch au' : 'ch'; sp.textContent = ch;
+          sp.style.cssText = `--i:${i};--tx:${rnd(-70, 70) | 0}px;--ty:${rnd(-50, 70) | 0}px;--tz:${rnd(-700, -200) | 0}px;--rr:${rnd(-28, 28) | 0}deg;--ox:${rnd(-1100, 1100) | 0}px;--oy:${rnd(-600, 600) | 0}px;--j:${rnd(0, 12) | 0};--m:${rnd(0, .6).toFixed(2)}s`;
+          f.appendChild(sp); i++;
+        }
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && c.tagName !== 'BR') {
+        const a = au || c.classList.contains('au');
+        if (c.classList.contains('au')) { c.classList.remove('au'); c.classList.add('auw'); }
+        walk(c, a);
+      }
+    });
+  };
+  const self = el.classList.contains('au');
+  if (self) { el.classList.remove('au'); el.classList.add('auw'); }
+  walk(el, self);
+}
+$$('.chs').forEach(split);
+
+/* ───────────── 생성 그래픽: 전국 확산, 주문 흐름 ───────────── */
+{
+  const svg = $('#sprSvg'), cx = 470, cy = 603; let h = '';
+  for (let k = 0; k < 54; k++) {
+    const a = rnd(0, Math.PI * 2), r = 90 + Math.pow(Math.random(), .7) * 400, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 1.05;
+    const d = (.5 + r / 420 * 1.4).toFixed(2);
+    if (k % 3 === 0) h += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="--d:${d}s"/>`;
+    h += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rnd(5, 10).toFixed(1)}" style="--d:${d}s"/>`;
+  }
+  h += `<circle class="k" cx="${cx}" cy="${cy}" r="18" style="--d:.2s"/>`;
+  svg.innerHTML = h;
+  const f = $('#flowSvg'); let ig = '<g class="ig">', og = '<g class="og">';
+  const L = [[150, 330], [250, 430], [130, 540], [300, 640], [170, 760], [260, 860], [380, 380]];
+  L.forEach(([x, y], k) => { ig += `<path class="in" style="animation-delay:-${k * .3}s" d="M${x} ${y} C ${x + 260} ${y}, 560 590, 770 590"/><circle cx="${x}" cy="${y}" r="12"/>`; });
+  const R = [[1640, 330], [1760, 470], [1600, 600], [1780, 730], [1660, 860]];
+  R.forEach(([x, y], k) => { og += `<path class="out" style="animation-delay:-${k * .35}s" d="M1150 590 C 1360 590, ${x - 240} ${y}, ${x} ${y}"/><circle class="o" cx="${x}" cy="${y}" r="12"/>`; });
+  f.innerHTML = ig + '</g>' + og + '</g>';
+}
+
+/* ───────────── 고대 문명 오브젝트: 회전 고리, 떠 있는 석재 ───────────── */
+function ringSVG(j) {
+  const c = 700, pt = (r, a) => [(c + r * Math.cos(a)).toFixed(1), (c + r * Math.sin(a)).toFixed(1)];
+  const glow = `<defs><filter id="rg${j}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  let s = '';
+  if (j === 0) {
+    s += `<circle cx="700" cy="700" r="682" fill="none" stroke="#D4AF37" stroke-width="2.5" opacity=".75"/><circle cx="700" cy="700" r="648" fill="none" stroke="#B88645" stroke-width="1.2" opacity=".6"/>`;
+    for (let k = 0; k < 120; k++) { const a = k / 120 * Math.PI * 2, l = k % 10 === 0 ? 30 : k % 2 ? 8 : 15, [x1, y1] = pt(646 - l, a), [x2, y2] = pt(646, a); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#D4AF37" stroke-width="${k % 10 ? 1.2 : 2.4}" opacity=".75"/>`; }
+    for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, q = [pt(682, a - .02), pt(698, a), pt(682, a + .02), pt(666, a)]; s += `<path d="M${q.map(p => p.join(' ')).join('L')}Z" fill="#F5E3A3" opacity=".85"/>`; }
+  } else if (j === 1) {
+    s += `<circle cx="700" cy="700" r="590" fill="none" stroke="#10B981" stroke-width="22" stroke-dasharray="210 34 18 34 60 34" opacity=".14"/><circle cx="700" cy="700" r="590" fill="none" stroke="#10B981" stroke-width="7" stroke-dasharray="210 34 18 34 60 34" opacity=".9"/><circle cx="700" cy="700" r="566" fill="none" stroke="#047857" stroke-width="1.5" opacity=".7"/>`;
+  } else if (j === 2) {
+    const sq = o => [0, 1, 2, 3].map(k => pt(520, o + k * Math.PI / 2).join(' ')).join('L');
+    s += `<path d="M${sq(0)}Z M${sq(Math.PI / 4)}Z" fill="none" stroke="#D4AF37" stroke-width="1.6" opacity=".55"/><circle cx="700" cy="700" r="440" fill="none" stroke="#B88645" stroke-width="1.4" opacity=".7"/>`;
+    for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2, q = [pt(440, a - .025), pt(455, a), pt(440, a + .025), pt(425, a)]; s += `<path d="M${q.map(p => p.join(' ')).join('L')}Z" fill="${k % 6 ? '#B88645' : '#10B981'}" opacity=".85"/>`; }
+  } else if (j === 3) {
+    s += `<g><circle cx="700" cy="700" r="360" fill="none" stroke="#10B981" stroke-width="14" opacity=".12"/><circle cx="700" cy="700" r="360" fill="none" stroke="#10B981" stroke-width="3"/>`;
+    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, [x1, y1] = pt(220, a), [x2, y2] = pt(352, a); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#10B981" stroke-width="2" opacity=".65"/>`; }
+    s += `<circle cx="700" cy="700" r="210" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="6 10" opacity=".8"/></g>`;
+  } else {
+    s += `<circle cx="700" cy="700" r="120" fill="none" stroke="#D4AF37" stroke-width="3"/><circle cx="700" cy="700" r="150" fill="none" stroke="#10B981" stroke-width="18" stroke-dasharray="150 85" opacity=".14"/><circle cx="700" cy="700" r="150" fill="none" stroke="#10B981" stroke-width="6" stroke-dasharray="150 85" opacity=".9"/><path d="M700 640L736 700L700 760L664 700Z" fill="none" stroke="#F5E3A3" stroke-width="2.5"/><path d="M700 676L714 700L700 724L686 700Z" fill="#10B981"/>`;
+  }
+  return `<svg viewBox="0 0 1400 1400">${s}</svg>`;
+}
+{
+  const ring = document.createElement('div'); ring.className = 'actor'; ring.id = 'aRing';
+  ring.innerHTML = '<div class="ai">' + [140, 70, 110, 45, 26].map((sp, j) => `<div class="rl${j % 2 ? ' rv' : ''}${j === 2 || j === 4 ? ' x' : ''}" style="--sp2:${sp}s">${ringSVG(j)}</div>`).join('') + '</div>';
+  $('#world').prepend(ring);
+}
+function mono(parent, [x, y, z, w, h, d, ry = 0, rx = 0], local) {
+  const m = document.createElement('div'); m.className = 'mono';
+  m.style.transform = `translate3d(${x + (local ? 960 : 0)}px,${y + (local ? 540 : 0)}px,${z}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+  const b = document.createElement('div'); b.className = 'bob'; b.style.setProperty('--bt', rnd(7, 12).toFixed(1) + 's'); b.style.animationDelay = -rnd(0, 10).toFixed(1) + 's';
+  const F = [['fr', w, h, `translateZ(${d / 2}px)`], ['fr', w, h, `rotateY(180deg) translateZ(${d / 2}px)`], ['sd', d, h, `rotateY(90deg) translateZ(${w / 2}px)`], ['sd', d, h, `rotateY(-90deg) translateZ(${w / 2}px)`], ['tp', w, d, `rotateX(90deg) translateZ(${h / 2}px)`], ['bt', w, d, `rotateX(-90deg) translateZ(${h / 2}px)`]];
+  b.innerHTML = F.map(([c, fw, fh, t]) => `<div class="f ${c}" style="left:${-fw / 2}px;top:${-fh / 2}px;width:${fw}px;height:${fh}px;transform:${t};--gl:${rnd(.55, 1).toFixed(2)}"></div>`).join('');
+  m.appendChild(b); parent.appendChild(m); return m;
+}
+/* 위치는 '보이는 자리' 기준(화면 가장자리)으로 적고, 깊이에 맞춰 실제 좌표로 바꾼다 */
+const MONO = [
+  [[-880, -300, -1400, 260, 620, 200, 25], [890, 290, -1700, 320, 480, 240, -30], [-860, 450, -900, 420, 100, 240, 10]],
+  [[890, -220, -1500, 280, 700, 220, -20], [-900, 480, -1200, 360, 120, 300, 15]],
+  [[-900, -330, -1600, 260, 600, 220, 30], [900, 250, -1500, 300, 500, 220, -25]],
+  [[-900, 420, -1300, 300, 140, 300, 10], [900, -380, -1800, 240, 640, 200, -30]],
+  [[-880, -340, -1600, 240, 560, 200, 20], [720, -470, -2000, 300, 300, 300, 45, 30]],
+  [[880, -420, -1800, 280, 620, 220, -25], [-150, 500, -1500, 620, 100, 280, 0]],
+  [[-900, -340, -1500, 260, 600, 200, 30], [900, 260, -1400, 300, 480, 220, -20]],
+  [[-880, 430, -1300, 320, 130, 300, 15], [890, -360, -1700, 260, 640, 200, -25]],
+  [[-890, -160, -1300, 240, 720, 220, 25], [890, -160, -1300, 240, 720, 220, -25]],
+  [[905, -330, -1600, 260, 600, 200, -20]],
+  [[-900, -300, -1600, 260, 600, 220, 25], [890, 440, -1300, 360, 130, 280, -10]],
+  [[-900, -200, -1800, 260, 640, 220, 30], [900, -200, -1800, 260, 640, 220, -30], [0, -480, -2100, 420, 110, 420]],
+  [[890, 430, -1500, 300, 150, 300, -15]],
+];
+MONO.forEach((L, i) => L.forEach(m => { const k = 1 - m[2] / P; mono(S[i].el, [m[0] * k, m[1] * k, ...m.slice(2)], true); }));
+MONO.forEach((L, i) => L.forEach(m => mono(S[i].el, m, true)));
+/* 장면과 장면 사이: 카메라가 석재 기둥 사이를 지나간다 */
+const PM = [];
+for (let i = 0; i < S.length - 1; i++) {
+  const A0 = S[i].W, B0 = S[i + 1].W, dx = B0.x - A0.x, dz = B0.z - A0.z, L = Math.hypot(dx, dz), px = -dz / L, pz = dx / L;
+  if (L < 1500) continue;
+  const mx = (A0.x + B0.x) / 2, my = (A0.y + B0.y) / 2, mz = (A0.z + B0.z) / 2;
+  [-1, 1].forEach(sg => { const o = rnd(950, 1250) * sg; PM.push({ e: mono($('#world'), [mx + px * o, my + rnd(-250, 300), mz + pz * o, rnd(200, 300), rnd(520, 820), rnd(180, 240), rnd(-40, 40)]), x: mx + px * o, y: my, z: mz + pz * o }); });
+}
+
+PM.forEach(m => m.e.classList.add('pmono'));
+/* ───────────── 장면 사이를 건너다니는 오브젝트 ───────────── */
+const RK = [[0, -20, -700, 1.05, 0, .6], [620, 40, -800, .9, 0, .45], [0, 700, -300, 1.3, 78, .5], [430, -110, -500, .75, 0, .55], [-560, 640, -200, .9, 80, .5], [0, -300, -500, .8, 0, .5], [0, 40, -400, .75, 0, .7], [540, -40, -600, .7, 0, .28], [0, 120, -500, 1.1, 0, .6], [-540, 60, -500, .7, 0, .45], [380, 40, -600, .8, 0, .35], [0, 0, -800, 1.25, 0, .7], [900, 300, -900, .8, 0, .25]];
+const A = [
+  { el: '#aRing', w: 3.6, ring: 1, k: RK.map((r, i) => ({ sc: i, p: [r[0], r[1], r[2]], s: r[3], rx: r[4], o: r[5] })) },
+  { el: '#aYear', w: 6.5, k: [{ sc: 3, st: 1, p: [430, -110, 0], s: 1 }, { sc: 4, p: [-560, -205, 0], s: .5 }, { sc: 11, p: [-780, -400, -300], s: .34 }] },
+  { el: '#aSlogan', w: 5, chs: 1, k: [{ sc: 5, st: 1, p: [0, -300, 80], s: 1 }, { sc: 11, p: [640, -420, -300], s: .42 }] },
+  { el: '#aFac', w: 5.5, g: [380, 300], k: [{ sc: 6, p: [0, 40, 0], s: 1 }, { sc: 11, p: [-860, 80, -300], s: .5 }] },
+  { el: '#aArrow', w: 5.5, k: [{ sc: 7, p: [540, -40, 0], s: 1 }, { sc: 11, p: [860, 120, -300], s: .5 }] },
+  { el: '#aDev', w: 5, g: [1000, 562], k: [{ sc: 8, p: [0, 120, 0], s: 1 }, { sc: 9, p: [-540, 60, 0], s: .62 }, { sc: 11, p: [0, 560, -300], s: .3 }] },
+];
+A.forEach(a => {
+  a.e = $(a.el); a.inner = a.e.querySelector('.ai');
+  const k = a.k[0], s = S[k.sc], w = ap(s.M, k.p[0], k.p[1] + 420, k.p[2]);
+  a.x = { x: w[0], y: w[1], z: w[2], ry: s.W.ry, rx: k.rx || 0, s: k.s * .8, o: 0 }; a.v = { x: 0, y: 0, z: 0, ry: 0, rx: 0, s: 0, o: 0 };
+  if (a.ring) a.layers = $$('.rl', a.e);
+});
+function actorTarget(a) {
+  let kf = null;
+  for (const k of a.k) { const until = k.until ?? k.sc; if (cur >= k.sc && cur <= until && (cur > k.sc || step >= (k.st || 0))) kf = k; }
+  let vis = !!kf;
+  if (!kf) { kf = a.k.filter(k => k.sc <= cur).pop() || a.k[0]; }
+  const s = S[kf.sc], w = ap(s.M, kf.p[0], kf.p[1], kf.p[2]);
+  return { x: w[0], y: w[1], z: w[2], ry: s.W.ry + (kf.ry || 0), rx: kf.rx || 0, s: kf.s * (vis ? 1 : .85), o: vis ? (kf.o ?? 1) : 0 };
+}
+
+/* ───────────── 상태 ───────────── */
+let cur = 0, step = -1, started = false, paused = false;
+const KEYS = ['x', 'y', 'z', 'rx', 'ry', 'rz', 'd', 'ox', 'oy', 'fz'];
+function pose(i, st) {
+  const s = S[i], W = s.W, c = s.cams[clamp(st, 0, s.cams.length - 1)] || {};
+  return { x: W.x, y: W.y, z: W.z, rx: c.rx || 0, ry: W.ry + (c.ry || 0), rz: c.rz || 0, d: c.d || 0, ox: c.ox || 0, oy: c.oy || 0, fz: c.fz || 0 };
+}
+const cam = pose(0, 0); cam.d = 1500; cam.oy = 120;
+let F = null, darkArc = 0, fromSc = 0, flAr = 0, pulse = { x: 0, y: 0, t: 9 };
+function fly(to, st) { F = { a: { ...cam }, b: to, s: st || { dur: 1.4 }, el: 0, t: 0, v: 0 }; }
+function upFlight(dt) {
+  if (!F) return;
+  F.el += dt;
+  const dur = F.s.dur || 1.4, g = smooth(clamp(F.el / (dur * .62), 0, 1)), w = 8.5, z = .8;
+  const acc = w * w * (g - F.t) - 2 * z * w * F.v; F.v += acc * dt; F.t += F.v * dt;
+  const t = F.t, ar = Math.sin(Math.PI * clamp(t, 0, 1));
+  for (const k of KEYS) cam[k] = lerp(F.a[k], F.b[k], t);
+  cam.d += (F.s.arc || 0) * ar; cam.oy += (F.s.crane || 0) * ar; cam.rz += (F.s.roll || 0) * ar; cam.rx += (F.s.tilt || 0) * ar;
+  darkArc = (F.s.dark || 0) * Math.pow(ar, .6); flAr = ar;
+  if (F.el > dur * .62 && Math.abs(1 - t) < .0008 && Math.abs(F.v) < .004) { Object.assign(cam, F.b); F = null; darkArc = 0; flAr = 0; vis(); }
+}
+
+/* 보이는 장면만 그린다 */
+function vis() {
+  S.forEach((s, i) => s.el.classList.toggle('hid', !((Math.abs(i - cur) <= 1 && !(s.away && i !== cur && !(F && i === fromSc))) || (F && i === fromSc))));
+}
+function apply() {
+  S.forEach((s, i) => {
+    const st = i < cur ? s.max : i === cur ? step : -1;
+    s.items.forEach(e => {
+      const n = +e.dataset.s, u = e.dataset.until != null ? +e.dataset.until : 99;
+      e.classList.toggle('on', st >= n && st <= u);
+    });
+    for (let k = 0; k <= s.max; k++) s.el.classList.toggle('st' + k, st >= k);
+    s.el.classList.toggle('away', !!s.away && i !== cur);
+  });
+  $('#opTitle').classList.toggle('out', cur > 0);
+  A.forEach(a => { if (a.chs) a.inner.classList.toggle('on', actorTarget(a).o > 0); });
+  ui(); preview();
+}
+let sweep = -1;
+function go(i, st, opt) {
+  i = clamp(i, 0, S.length - 1);
+  if (st === 'end') st = S[i].max;
+  const jump = Math.abs(i - cur) > 1, prev = cur;
+  let style;
+  if (i === cur) style = { dur: 1.5 };
+  else if (jump) style = { dur: 3.2, arc: 3400 };
+  else style = i > cur ? S[i].enter : S[cur].enter;
+  fromSc = prev; cur = i; step = st;
+  fly(pose(i, st), style);
+  vis();
+  if (jump) requestAnimationFrame(() => requestAnimationFrame(apply)); else apply();
+  if (i !== prev || st > 0) sweep = 0;
+  setTimeout(() => {
+    const e = S[cur].items.find(e => +e.dataset.s === step && e.classList.contains('on') && e.offsetWidth);
+    if (e) { const r = e.getBoundingClientRect(); pulse = { x: (r.left + r.width / 2 - VW / 2) / SC, y: (r.top + r.height / 2 - VH / 2) / SC, t: 0 }; }
+  }, i === prev ? 250 : (style.dur || 2) * 650);
+  if (opt && opt.instant) skip();
+}
+function next() {
+  if (!started) return start();
+  if (step < S[cur].max) go(cur, step + 1);
+  else if (cur < S.length - 1) go(cur + 1, 0);
+}
+function prev() {
+  if (!started) return;
+  if (step > 0) go(cur, step - 1);
+  else if (cur > 0) go(cur - 1, 'end');
+}
+function skip() {
+  if (F) { Object.assign(cam, F.b); F = null; darkArc = 0; vis(); }
+  A.forEach(a => { Object.assign(a.x, actorTarget(a)); for (const k in a.v) a.v[k] = 0; });
+  for (const k in M) M[k] = MT[k];
+  flAr = 0;
+  try { document.getAnimations().forEach(x => { if (typeof CSSTransition !== 'undefined' && x instanceof CSSTransition) x.finish(); }); }
+  catch (e) { root.classList.add('snap'); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('snap'))); }
+}
+function start() {
+  if (started) return; started = true;
+  const st = $('#start'); st.style.opacity = 0; setTimeout(() => st.remove(), 800);
+  fs(true);
+  step = 0; apply();
+  fly(pose(0, 0), { dur: 4.6 });
+  setTimeout(() => { sweep = 0; }, 2400);
+  showUI();
+}
+
+/* ───────────── 분위기 (조명/색) ───────────── */
+const M = { em: 0, au: 0, cold: 0, spot: 0, dark: 1, lx: 0, ly: 0, lz: 0 }, MT = { ...M };
+
+/* ───────────── 화질 자동 조절 ───────────── */
+const isMob = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1400);
+let Q = isMob ? 2 : 3, QMAX = Q, qAuto = true, ema = 1 / 60, slowT = 0, fastT = 0;
+const QR = [.3, .38, .48, .62], QN = [240, 600, 1000, 1500];
+function quality(dt) {
+  ema = ema * .94 + dt * .06;
+  if (!qAuto || !started) return;
+  if (ema > 1 / 50) { slowT += dt; fastT = 0; if (slowT > 1 && Q > 0) { Q--; slowT = 0; resize(); preview(); } }
+  else if (ema < 1 / 58) { fastT += dt; slowT = 0; if (fastT > 8 && Q < QMAX) { Q++; fastT = 0; resize(); } }
+  else { slowT = 0; fastT = 0; }
+}
+
+/* ───────────── WebGL: 공간 조명, 안개, 유리 굴절, 입자 ───────────── */
+const cv = $('#gl');
+let gl = null; try { gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'high-performance' }); } catch (e) { }
+let PRG, PPT, bufQ, bufP, bufL, bufE, NE = 0, NP = 0, U = {}, UP = {};
+const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec4 uMap;uniform vec2 uRes;uniform float uT;uniform vec3 uL;uniform vec4 uM;uniform vec4 uM2;uniform vec4 uCam;
+uniform vec4 uGA[6];uniform vec4 uGB[6];uniform vec4 uGP[6];uniform int uGN;uniform vec4 uPl;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*vn(p);p=p*2.03+vec2(17.1,3.7);a*=.5;}return s;}
+vec3 bg(vec2 p){
+  vec3 c=mix(vec3(.02),vec3(.063,.078,.071),smoothstep(900.,-700.,p.y)*.7);
+  float f1=fbm(p*.0011+uCam.xy+vec2(uT*.012,0.));
+  float f2=fbm(p*.0026+uCam.zw+vec2(-uT*.016,uT*.007));
+  vec3 em=vec3(.016,.47,.34),eml=vec3(.063,.725,.506),au=vec3(.83,.69,.22);
+  vec2 d=p-uL.xy;float r=length(d);float an=atan(d.y,d.x);
+  float rays=vn(vec2(an*9.,uT*.15))*.6+vn(vec2(an*23.,-uT*.1))*.4;
+  float vol=exp(-r*.0012)*(.3+.7*rays)*uL.z;
+  c+=em*vol*.62*uM.x*(.55+.9*f1);
+  c+=eml*exp(-r*.0055)*.4*uM.x*uL.z;
+  c+=em*f2*f2*.22*uM.x*(.4+.6*f1);
+  c+=au*exp(-r*.0035)*.10*uM.y*uL.z;
+  float hr=exp(-pow((r-250.)/3.,2.))*step(.3,fract(an*1.0/6.2832*8.+uT*.03))
+          +exp(-pow((r-410.)/2.5,2.))*step(.55,fract(an/6.2832*24.-uT*.02))
+          +exp(-pow((r-600.)/3.5,2.))*step(.2,fract(an/6.2832*6.+uT*.012))*.8;
+  c+=eml*hr*.16*uM.x*uL.z+au*exp(-pow((r-430.)/1.6,2.))*.06*uM.y*uL.z;
+  vec2 dq=p-uPl.xy;float pr=length(dq);
+  c+=(eml*(exp(-pr*.0045)*.32*exp(-uPl.z*2.4)+exp(-pow((pr-uPl.z*1150.)/36.,2.))*.24*exp(-uPl.z*1.5))+au*exp(-pow((pr-uPl.z*800.)/14.,2.))*.12*exp(-uPl.z*2.))*uPl.w;
+  float yy=p.y+620.;
+  float sp=smoothstep(170.+yy*.42,40.+yy*.16,abs(p.x))*smoothstep(900.,-560.,p.y);
+  c+=vec3(.78,.9,.84)*sp*.13*uM.w*(.6+.6*f1);
+  c+=vec3(.8,.9,.85)*exp(-length(vec2(p.x,(p.y-560.)*2.))*.004)*.12*uM.w;
+  float g=dot(c,vec3(.3,.59,.11));c=mix(c,vec3(g)*vec3(.82,.93,1.)*.85,uM.z*.7);
+  if(uM2.y>0.){float b=(p.x*.8+p.y*.6)/1700.-(uM2.y*2.8-1.4);c+=eml*exp(-b*b*160.)*.3*sin(uM2.y*3.1416)+vec3(.96,.89,.64)*exp(-b*b*900.)*.18*sin(uM2.y*3.1416);}
+  c*=1.-uM2.x*.92;
+  return c;
+}
+float cr(vec2 a,vec2 b){return a.x*b.y-a.y*b.x;}
+vec2 ibl(vec2 p,vec2 a,vec2 b,vec2 c,vec2 d){
+  vec2 e=b-a,f=d-a,g=a-b+c-d,h=p-a;
+  float k2=cr(g,f),k1=cr(e,f)+cr(h,g),k0=cr(h,e);
+  if(abs(k2)<.001){float v=-k0/k1;return vec2((h.x-f.x*v)/(e.x+g.x*v),v);}
+  float w=k1*k1-4.*k0*k2;if(w<0.)return vec2(-9.);
+  w=sqrt(w);float ik=.5/k2;float v=(-k1-w)*ik;float u=(h.x-f.x*v)/(e.x+g.x*v);
+  if(u<0.||u>1.||v<0.||v>1.){v=(-k1+w)*ik;u=(h.x-f.x*v)/(e.x+g.x*v);}
+  return vec2(u,v);
+}
+float sdr(vec2 q,vec2 b,float r){vec2 d=abs(q)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
+void main(){
+  vec2 css=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uMap.w;
+  vec2 p=(css-uMap.xy)/uMap.z;
+  vec3 c=bg(p);
+  for(int i=0;i<6;i++){
+    if(i>=uGN)break;
+    vec4 A=uGA[i],B=uGB[i],G=uGP[i];
+    vec2 a=A.xy,b=A.zw,cc=B.xy,d=B.zw;
+    float w=length(b-a),h=length(d-a);
+    vec2 uv=ibl(p,a,b,cc,d);
+    if(uv.x<-8.)continue;
+    vec2 q=(uv-.5)*vec2(w,h);
+    float rad=min(G.y,min(w,h)*.5);
+    float sd=sdr(q,vec2(w,h)*.5,rad);
+    if(sd<0.){
+      float m=min(w,h);
+      float e=smoothstep(-m*.24,0.,sd);
+      vec2 n=q/(length(q)+.001);
+      vec3 rf=uM2.w>.5?bg(p-n*e*e*m*.09):c*1.1;
+      rf=mix(rf,vec3(.035,.075,.06),.28)+vec3(.063,.725,.506)*.045;
+      rf+=vec3(.9,1.,.95)*pow(1.-uv.y,7.)*.11;
+      vec2 ld=normalize(uL.xy-(a+cc)*.5+.001);
+      float rim=exp(sd*.16);
+      rf+=mix(vec3(.9,.97,.94),vec3(.96,.89,.64),.5+.5*dot(n,ld))*rim*(.25+.35*max(dot(n,ld),0.));
+      rf+=vec3(.06,.45,.32)*max(dot(n,ld),0.)*e*.3*uM.x;
+      c=mix(c,rf,G.x);
+    }else{
+      c*=1.-exp(-sd*.011)*.42*G.x*smoothstep(-.4,.6,uv.y);
+    }
+  }
+  c+=(h21(p*.7+fract(uT)*91.7)-.5)*.045*uM2.z;
+  c*=1.-.55*smoothstep(.45,1.35,length(p/vec2(1150.,720.)));
+  gl_FragColor=vec4(c,1.);
+}`;
+const VQ = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+const VP = `attribute vec4 aP;attribute float aE;uniform mat4 uV;uniform mat4 uVp;uniform vec2 uK;uniform float uT,uPS,uSt,uMd;varying float vA;varying float vG;
+void main(){
+  float ph=fract(uT*.014+aP.w*5.);
+  vec3 p=uMd>.5?aP.xyz:aP.xyz+vec3(sin(uT*.13+aP.w*40.)*34.,(.5-ph)*1500.+cos(uT*.11+aP.w*23.)*26.,sin(uT*.07+aP.w*11.)*34.);
+  vec4 c=uV*vec4(p,1.);float den=1600.-c.z;float k=1600./max(den,1.);
+  vec2 sp=c.xy*k;
+  if(aE>.5){vec4 c2=uVp*vec4(p,1.);float d2=1600.-c2.z;vec2 s2=c2.xy*1600./max(d2,1.);sp+=(s2-sp)*uSt;}
+  gl_Position=den>60.?vec4(sp*uK,0.,1.):vec4(3.,3.,3.,1.);
+  gl_PointSize=clamp(uPS*k*(1.+fract(aP.w*7.)*2.4),0.,48.);
+  vA=smoothstep(11000.,1800.,den)*smoothstep(60.,500.,den)*(.3+.7*fract(aP.w*31.))*sin(ph*3.1416);
+  vG=step(.8,fract(aP.w*13.));
+  if(uMd>.5){vA=smoothstep(14000.,1500.,den)*smoothstep(60.,400.,den)*(.16+1.6*pow(fract(aP.w*90.-uT*.3),12.));vG=0.;gl_PointSize=clamp(uPS*k*3.2,0.,40.);}
+}`;
+const FP = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying float vA;varying float vG;uniform float uLn,uLa,uT,uAu,uEm;
+void main(){
+  float m=1.;if(uLn<.5){vec2 q=gl_PointCoord-.5;m=smoothstep(.5,0.,length(q));m*=m;}
+  vec3 col=mix(vec3(.063,.725,.506)*(.5+uEm*.6),vec3(.96,.89,.64),vG);
+  float tw=vG>.5?(.45+.55*sin(uT*2.+vA*40.))*(.4+uAu):1.;
+  gl_FragColor=vec4(col,m*vA*tw*(uLn>.5?uLa:.75));
+}`;
+function mk(vs, fs) {
+  const p = gl.createProgram();
+  [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([t, src]) => {
+    const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  });
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+if (gl) {
+  try {
+    PRG = mk(VQ, FS); PPT = mk(VP, FP);
+    ['uMap', 'uRes', 'uT', 'uL', 'uM', 'uM2', 'uCam', 'uGA', 'uGB', 'uGP', 'uGN', 'uPl'].forEach(n => U[n] = gl.getUniformLocation(PRG, n));
+    ['uV', 'uVp', 'uK', 'uT', 'uPS', 'uSt', 'uLn', 'uLa', 'uAu', 'uEm', 'uMd'].forEach(n => UP[n] = gl.getUniformLocation(PPT, n));
+    bufQ = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufQ); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    /* 입자: 장면마다 주변 공간에 흩뿌린다 */
+    const pts = [];
+    S.forEach(s => { for (let k = 0; k < 125; k++) { const w = ap(s.M, rnd(-1500, 1500), rnd(-950, 1300), rnd(-1600, 700)); pts.push([w[0], w[1], w[2], Math.random()]); } });
+    for (let k = 0; k < 140; k++) { const a = S[(Math.random() * S.length) | 0].W; pts.push([a.x + rnd(-3000, 3000), a.y + rnd(-2000, 2000), a.z + rnd(-3000, 2000), Math.random()]); }
+    pts.sort(() => Math.random() - .5); NP = pts.length;
+    const P4 = new Float32Array(NP * 5), L4 = new Float32Array(NP * 10);
+    pts.forEach((p, i) => { P4.set([p[0], p[1], p[2], p[3], 0], i * 5); L4.set([p[0], p[1], p[2], p[3], 0, p[0], p[1], p[2], p[3], 1], i * 10); });
+    bufP = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufP); gl.bufferData(gl.ARRAY_BUFFER, P4, gl.STATIC_DRAW);
+    bufL = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufL); gl.bufferData(gl.ARRAY_BUFFER, L4, gl.STATIC_DRAW);
+    /* 장면과 장면을 잇는 녹색 에너지 길 */
+    const E = [], ep = S.map(s => ap(s.M, 0, 1050, -700)), per = 300;
+    for (let i = 0; i < ep.length - 1; i++) {
+      const a0 = ep[i], b0 = ep[i + 1], m0 = [(a0[0] + b0[0]) / 2, (a0[1] + b0[1]) / 2 + 260, (a0[2] + b0[2]) / 2];
+      for (let k = 0; k < per; k++) { const t = k / per, u = 1 - t; E.push(u * u * a0[0] + 2 * u * t * m0[0] + t * t * b0[0], u * u * a0[1] + 2 * u * t * m0[1] + t * t * b0[1], u * u * a0[2] + 2 * u * t * m0[2] + t * t * b0[2], (i + t) / (ep.length - 1), 0); }
+    }
+    NE = E.length / 5; bufE = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bufE); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(E), gl.STATIC_DRAW);
+  } catch (e) { console.warn('WebGL 꺼짐:', e); gl = null; }
+}
+
+/* 그레인 텍스처 */
+
+
+function qLabel() { const q = $('#qNow'); if (q) q.textContent = (qAuto ? '자동 · ' : '') + ['최저', '낮음', '보통', '높음'][Q] + ' · ' + Math.round(1 / ema) + 'fps'; }
+/* ───────────── 크기 ───────────── */
+let VW = 0, VH = 0, SC = 1, RS = 1;
+function resize() {
+  VW = innerWidth; VH = innerHeight; SC = Math.min(VW / 1920, VH / 1080);
+  $('#stage').style.transform = `translate(-50%,-50%) scale(${SC})`;
+  RS = QR[Q] * Math.min(devicePixelRatio || 1, 1.25);
+  cv.width = Math.round(VW * RS); cv.height = Math.round(VH * RS);
+  root.classList.toggle('lite', Q <= 1);
+  qLabel();
+}
+addEventListener('resize', resize); resize();
+
+/* ───────────── 유리 패널과 피사계 심도 대상 측정 ───────────── */
+let GL = [], DF = [];
+function measure() {
+  const hid = S.map(s => s.el.classList.contains('hid')); S.forEach(s => s.el.classList.remove('hid'));
+  $$('.sc .ly').forEach(e => {
+    const z = +(e.dataset.z || 0), ry = +(e.dataset.ry || 0); if (!z && !ry) return;
+    const cx = e.offsetLeft + e.offsetWidth / 2 - 960, cy = e.offsetTop + e.offsetHeight / 2 - 540;
+    e.style.transform = `translate3d(${(-cx * z / P).toFixed(1)}px,${(-cy * z / P).toFixed(1)}px,${z}px) rotateY(${ry}deg) scale(${1 - z / P})`;
+  });
+  const geo = e => { const z = +(e.dataset.z || 0), k = 1 - z / P, w = e.offsetWidth, h = e.offsetHeight; return { w, h, z, cx: (e.offsetLeft + w / 2 - 960) * k, cy: (e.offsetTop + h / 2 - 540) * k, ry: +(e.dataset.ry || 0) }; };
+  GL = $$('.sc .glass').map(e => ({ e, s: S[+e.closest('.sc').id.slice(1)], ...geo(e), o: 0, r: 34 }));
+  A.forEach(a => { if (a.g) GL.push({ a, w: a.g[0], h: a.g[1], o: 0, r: 34 }); });
+  DF = $$('.sc .df').map(e => ({ e, s: S[+e.closest('.sc').id.slice(1)], ...geo(e), b: -1 }));
+  S.forEach((s, i) => s.el.classList.toggle('hid', hid[i]));
+}
+measure();
+if (document.fonts) document.fonts.ready.then(measure);
+
+/* ───────────── 매 프레임 ───────────── */
+let FDT = 1 / 60, shT = 0, idleF = 0, T = 0, last = performance.now(), Vprev = null, pc = null, pk = 1, pry = 0, prx = 0, shv = 50, mbOn = '';
+const world = $('#world'), mb = $('#mb'), mbg = $('#mbg');
+const ga = new Float32Array(24), gb = new Float32Array(24), gp = new Float32Array(24);
+function prj(V, x, y, z) { const c = ap(V, x, y, z), den = P - c[2]; if (den < 30) return null; const k = P / den; return [c[0] * k, c[1] * k, k, c[2]]; }
+function frame(now) {
+  requestAnimationFrame(frame);
+  let dt = (now - last) / 1000; last = now;
+  if (paused) return;
+  const idle = started && !F && sweep < 0 && pulse.t > 3.5 && A.every(a => Math.abs(a.v.x) + Math.abs(a.v.y) + Math.abs(a.v.s) < .5);
+  root.classList.toggle('idle', idle && Q <= 1);
+  if (idle && Q < 3 && (idleF++ & 1)) { last = now - dt * 1000; return; }
+  dt = clamp(dt, 0, 1 / 20); T += dt;
+  if (!$('#menu').hidden && (T * 2 | 0) !== ((T - dt) * 2 | 0)) qLabel();
+  quality(dt);
+  upFlight(dt);
+  /* 분위기 목표 */
+  const md = S[cur].mood;
+  MT.em = started ? md.em : .15; MT.au = started ? md.au : 0; MT.cold = md.cold || 0; MT.spot = md.spot || 0;
+  MT.dark = started ? Math.max(0, darkArc) : 1;
+  MT.lx = S[cur].Lw[0]; MT.ly = S[cur].Lw[1]; MT.lz = S[cur].Lw[2];
+  const kk = 1 - Math.exp(-dt * 1.8), kd = 1 - Math.exp(-dt * (started && T < 6 ? .9 : 3.2));
+  for (const k in M) M[k] += (MT[k] - M[k]) * (k === 'dark' ? kd : kk);
+  /* 카메라 → 뷰 행렬 (아주 느린 숨쉬기 흔들림 포함) */
+  const c = { ...cam };
+  c.ox += Math.sin(T * .23) * 7; c.oy += Math.sin(T * .17 + 1) * 5; c.ry += Math.sin(T * .11) * .22; c.rx += Math.sin(T * .09 + 2) * .15;
+  const V = mul(Tm(-c.ox, -c.oy, -c.d), mul(RZm(-c.rz), mul(RXm(-c.rx), mul(RYm(-c.ry), Tm(-c.x, -c.y, -c.z)))));
+  world.style.transform = 'matrix3d(' + V.map(n => +n.toFixed(5)).join(',') + ')';
+  if (!Vprev) Vprev = V;
+  /* 장면 오브젝트 스프링 */
+  A.forEach(a => {
+    const t = actorTarget(a), w = a.w, x = a.x, v = a.v;
+    for (const k of ['x', 'y', 'z', 'ry', 'rx', 's']) { const ac = w * w * (t[k] - x[k]) - 2 * .78 * w * v[k]; v[k] += ac * dt; x[k] += v[k] * dt; }
+    x.o += (t.o - x.o) * (1 - Math.exp(-dt * 3.4));
+    a.e.style.transform = `translate3d(${x.x.toFixed(2)}px,${x.y.toFixed(2)}px,${x.z.toFixed(2)}px) rotateY(${x.ry.toFixed(3)}deg) rotateX(${x.rx.toFixed(3)}deg) scale(${x.s.toFixed(4)})`;
+    if (a.layers) { const sp = flAr * 520 + Math.sin(T * .6) * 14; a.layers.forEach((l, j) => { l.style.transform = `translateZ(${((j - 2) * sp).toFixed(1)}px) rotateX(${(flAr * (j - 2) * 9).toFixed(2)}deg)`; }); }
+    a.e.style.opacity = x.o.toFixed(3); a.e.style.visibility = x.o < .01 ? 'hidden' : 'visible';
+  });
+  /* 모션 블러: 현재 장면 중심의 화면 속도 + 카메라 회전 속도 */
+  const W = S[cur].W, pj = prj(V, W.x, W.y, W.z);
+  let bx = 0, by = 0, spd = 0;
+  if (pj && pc) {
+    const f = 1 / Math.max(dt * 60, .3), vx = (pj[0] - pc[0]) * f, vy = (pj[1] - pc[1]) * f, zr = Math.abs(Math.log(pj[2] / pk)) * f;
+    const wy = Math.abs(c.ry - pry) * f, wx = Math.abs(c.rx - prx) * f;
+    bx = Math.abs(vx) * .32 + zr * 260 + wy * 9; by = Math.abs(vy) * .32 + zr * 260 + wx * 9; spd = Math.hypot(vx, vy) + zr * 600 + wy * 25;
+  }
+  if (pj) { pc = pj; pk = pj[2]; } pry = c.ry; prx = c.rx;
+  bx = Math.min(bx, 22); by = Math.min(by, 22);
+  let mbv = '';
+  if ((bx > 1 || by > 1) && Q >= 3) mbv = `blur(${Math.min(Math.max(bx, by) * .4, 7).toFixed(1)}px)`;
+  if (mbv !== mbOn) { mb.style.filter = mbv || 'none'; mbOn = mbv; }
+  /* 피사계 심도 */
+  const focus = c.fz - c.d;
+  DF.forEach(o => {
+    let b = 0;
+    if (F && Q < 3) return;
+    if (Q >= 2 && !o.s.el.classList.contains('hid')) { const w = ap(o.s.M, o.cx, o.cy, o.z), cz = ap(V, w[0], w[1], w[2])[2]; b = clamp((Math.abs(cz - focus) - 180) * .011, 0, 7); b = Math.round(b * 2) / 2; }
+    if (b !== o.b) { o.b = b; o.e.style.filter = b ? `blur(${b}px)` : ''; }
+  });
+  /* 금속 반사: 카메라가 움직이면 금빛 하이라이트가 따라 움직인다 */
+  shT += dt;
+  if (shT > .1) { shT = 0; const sh = 50 + 40 * Math.sin(c.ry * .045 + c.ox * .0014 + c.x * .0003 + c.oy * .0008); if (Math.abs(sh - shv) > 1.5) { shv = sh; root.style.setProperty('--sh', sh.toFixed(0)); } }
+  if (sweep >= 0) { sweep += dt / 1.7; if (sweep > 1) sweep = -1; }
+  pulse.t += dt;
+  PM.forEach(m => { const far = Math.hypot(m.x - c.x, m.z - c.z) > 7500; if (far !== m.f) { m.f = far; m.e.style.display = far ? 'none' : ''; } });
+  FDT = dt;
+  if (gl) draw(V, c, spd);
+  Vprev = V;
+}
+function draw(V, c, spd) {
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.disable(gl.BLEND);
+  gl.useProgram(PRG);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufQ);
+  const la = gl.getAttribLocation(PRG, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+  gl.uniform4f(U.uMap, VW / 2, VH / 2, SC, RS);
+  gl.uniform2f(U.uRes, cv.width, cv.height);
+  gl.uniform1f(U.uT, T);
+  const lp = prj(V, M.lx, M.ly, M.lz);
+  if (lp) gl.uniform3f(U.uL, lp[0], lp[1], 1); else gl.uniform3f(U.uL, 0, -2000, .3);
+  gl.uniform4f(U.uM, M.em, M.au, M.cold, M.spot);
+  gl.uniform4f(U.uM2, M.dark, sweep >= 0 ? sweep : 0, Q >= 2 ? 1 : .5, Q >= 2 ? 1 : 0);
+  gl.uniform4f(U.uCam, c.ry * .02 + c.x * .00012, c.rx * .02 + c.y * .00012 + c.oy * .0001, c.ry * .045 + c.x * .0003 + c.ox * .0003, c.y * .0003 + c.oy * .0003);
+  /* 유리: 화면에 투영된 네 꼭짓점을 셰이더로 보낸다 */
+  const list = [];
+  GL.forEach(g => {
+    let tgt, cs;
+    if (g.a) {
+      const x = g.a.x; tgt = x.o > .02 ? x.o : 0;
+      const m = mul(Tm(x.x, x.y, x.z), mul(RYm(x.ry), [x.s, 0, 0, 0, 0, x.s, 0, 0, 0, 0, x.s, 0, 0, 0, 0, 1]));
+      cs = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => ap(m, u * g.w / 2, v * g.h / 2, 0));
+      g.o = tgt;
+    } else {
+      const on = g.e.classList.contains('on') && !g.s.el.classList.contains('hid') && !g.s.el.classList.contains('away');
+      g.o += ((on ? 1 : 0) - g.o) * (1 - Math.exp(-FDT * 7)); if (g.s.el.classList.contains('hid')) g.o = 0;
+      if (g.o < .02) return;
+      const sc = 1 - g.z / P, m = mul(g.s.M, mul(Tm(g.cx, g.cy, g.z), RYm(g.ry)));
+      cs = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => ap(m, u * g.w / 2 * sc, v * g.h / 2 * sc, 0));
+    }
+    if (g.o < .02) return;
+    const q = cs.map(w => prj(V, w[0], w[1], w[2]));
+    if (q.some(x => !x)) return;
+    const area = Math.abs((q[2][0] - q[0][0]) * (q[3][1] - q[1][1]) - (q[3][0] - q[1][0]) * (q[2][1] - q[0][1]));
+    if (q.every(p => p[0] < -1400) || q.every(p => p[0] > 1400) || q.every(p => p[1] < -900) || q.every(p => p[1] > 900)) return;
+    list.push({ q, o: g.o, r: g.r * q[0][2] * (g.a ? g.a.x.s : 1), area });
+  });
+  list.sort((a, b) => b.area * b.o - a.area * a.o);
+  const n = Math.min(list.length, [2, 4, 6, 6][Q]);
+  for (let i = 0; i < n; i++) {
+    const { q, o, r } = list[i];
+    ga.set([q[0][0], q[0][1], q[1][0], q[1][1]], i * 4); gb.set([q[2][0], q[2][1], q[3][0], q[3][1]], i * 4); gp.set([o, r, 0, 0], i * 4);
+  }
+  gl.uniform4f(U.uPl, pulse.x, pulse.y, pulse.t, pulse.t < 3.5 ? 1 : 0);
+  gl.uniform4fv(U.uGA, ga); gl.uniform4fv(U.uGB, gb); gl.uniform4fv(U.uGP, gp); gl.uniform1i(U.uGN, n);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  /* 입자 (가산 혼합), 빠르게 움직일 때는 꼬리를 그린다 */
+  gl.useProgram(PPT); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+  gl.uniformMatrix4fv(UP.uV, false, V); gl.uniformMatrix4fv(UP.uVp, false, Vprev);
+  gl.uniform2f(UP.uK, SC / (VW / 2), -SC / (VH / 2));
+  gl.uniform1f(UP.uT, T); gl.uniform1f(UP.uPS, 2.1 * SC * RS); gl.uniform1f(UP.uAu, M.au); gl.uniform1f(UP.uEm, M.em);
+  const aP = gl.getAttribLocation(PPT, 'aP'), aE = gl.getAttribLocation(PPT, 'aE');
+  const cnt = Math.min(NP, QN[Q]);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufP);
+  gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 4, gl.FLOAT, false, 20, 0);
+  gl.enableVertexAttribArray(aE); gl.vertexAttribPointer(aE, 1, gl.FLOAT, false, 20, 16);
+  gl.uniform1f(UP.uSt, 0); gl.uniform1f(UP.uLn, 0); gl.uniform1f(UP.uLa, 1); gl.uniform1f(UP.uMd, 0);
+  gl.drawArrays(gl.POINTS, 0, cnt);
+  if (NE) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufE);
+    gl.vertexAttribPointer(aP, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(aE, 1, gl.FLOAT, false, 20, 16);
+    gl.uniform1f(UP.uMd, 1); gl.drawArrays(gl.POINTS, 0, Q >= 1 ? NE : NE / 2 | 0); gl.uniform1f(UP.uMd, 0);
+  }
+  const lA = clamp((spd - 4) * .03, 0, .8);
+  if (lA > .01 && Q >= 1) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufL);
+    gl.vertexAttribPointer(aP, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(aE, 1, gl.FLOAT, false, 20, 16);
+    gl.uniform1f(UP.uSt, 3.2); gl.uniform1f(UP.uLn, 1); gl.uniform1f(UP.uLa, lA);
+    gl.drawArrays(gl.LINES, 0, cnt * 2);
+  }
+  gl.disableVertexAttribArray(aE);
+}
+
+/* ───────────── 조작 UI ───────────── */
+const TOT = S.reduce((a, s) => a + s.max + 1, 0);
+function ui() {
+  const done = S.slice(0, cur).reduce((a, s) => a + s.max + 1, 0) + Math.max(step, 0) + 1;
+  $('#prog i').style.width = (started ? done / TOT * 100 : 0) + '%';
+  $('#uiName').innerHTML = `${cur + 1} / ${S.length} · ${S[cur].t}<small>${S[cur].max ? `단계 ${Math.max(step, 0) + 1} / ${S[cur].max + 1}` : '&nbsp;'}</small>`;
+  $$('#mList button').forEach((b, i) => b.classList.toggle('cur', i === cur));
+}
+$('#mList').innerHTML = S.map((s, i) => `<button class="pb" data-i="${i}"><small>${i + 1}</small>${s.t}</button>`).join('');
+$$('#mList button').forEach(b => b.onclick = () => { closeMenu(); if (!started) start(); go(+b.dataset.i, 0); });
+let hideT = 0;
+function showUI() { $('#ui').classList.remove('hide'); clearTimeout(hideT); hideT = setTimeout(() => $('#ui').classList.add('hide'), 2800); }
+const openMenu = () => { $('#menu').hidden = false; ui(); }, closeMenu = () => { $('#menu').hidden = true; };
+$('#bPrev').onclick = e => { prev(); showUI(); };
+$('#bNext').onclick = e => { next(); showUI(); };
+$('#bSkip').onclick = () => { skip(); showUI(); };
+$('#bMenu').onclick = openMenu; $('#mClose').onclick = closeMenu;
+$('#bFs').onclick = () => fs();
+$$('[data-q]').forEach(b => b.onclick = () => { const q = +b.dataset.q; qAuto = q < 0; if (q >= 0) Q = q; resize(); preview(); });
+function fs(onlyEnter) {
+  const d = document, inFs = d.fullscreenElement || d.webkitFullscreenElement;
+  try {
+    if (!inFs) { const r = root.requestFullscreen || root.webkitRequestFullscreen; if (r) { const p = r.call(root); if (p && p.catch) p.catch(() => { }); } }
+    else if (!onlyEnter) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+  } catch (e) { }
+}
+$('#start').addEventListener('click', e => { e.stopPropagation(); start(); });
+addEventListener('mousemove', () => { if (started) showUI(); });
+addEventListener('keydown', e => {
+  if (!$('#game').hidden) return;
+  if (!$('#menu').hidden || !$('#gpick').hidden) { if (e.key === 'Escape') { closeMenu(); $('#gpick').hidden = true; } return; }
+  const k = e.key;
+  if (['ArrowRight', ' ', 'PageDown', 'Enter', 'ArrowDown'].includes(k)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') { if (!started) start(); go(0, 0); }
+  else if (k === 'End') { if (!started) start(); go(S.length - 1, 0); }
+  else if (k === 's' || k === 'S') skip();
+  else if (k === 'm' || k === 'M') openMenu();
+  else if (k === 'f' || k === 'F') fs();
+  else if (/^[1-9]$/.test(k)) { if (!started) start(); go(+k - 1, 0); }
+});
+/* 터치: 오른쪽 누르면 다음, 왼쪽은 이전, 좌우로 밀기, 아래쪽은 조작 막대 */
+let pd = null;
+addEventListener('pointerdown', e => { pd = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+addEventListener('pointerup', e => {
+  if (!pd) return; const d = pd; pd = null;
+  if (e.target.closest('button,a,label,input,.pan,#ui,#game,#start')) return;
+  if (!started) return start();
+  const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) { dx < 0 ? next() : prev(); return; }
+  if (Math.hypot(dx, dy) > 25) return;
+  if (e.clientY > innerHeight * .84) { showUI(); return; }
+  e.clientX > innerWidth * .38 ? next() : prev();
+});
+
+/* ───────────── 게임 실행 ───────────── */
+const GK = 'msjr-game-html-v1';
+let gameHTML = null; try { gameHTML = localStorage.getItem(GK); } catch (e) { }
+function gStat() { $('#gNow').textContent = gameHTML ? '불러온 게임 파일 있음' : '아직 불러온 게임 파일 없음'; }
+gStat();
+function loadFile(f) {
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    gameHTML = String(r.result);
+    try { localStorage.setItem(GK, gameHTML); } catch (e) { }
+    gStat(); $('#gpick').hidden = true; closeMenu(); preview(true); runGame();
+  };
+  r.readAsText(f, 'utf-8');
+}
+$('#gFile').onchange = e => loadFile(e.target.files[0]);
+$('#gFile2').onchange = e => loadFile(e.target.files[0]);
+$('#gpClose').onclick = () => { $('#gpick').hidden = true; };
+function runGame() {
+  if (!gameHTML) { $('#gpick').hidden = false; return; }
+  unpreview();
+  const f = document.createElement('iframe'); f.setAttribute('allow', 'fullscreen; autoplay'); f.srcdoc = gameHTML;
+  $('#game').prepend(f); $('#game').hidden = false; paused = true; $('#ui').classList.add('hide');
+  setTimeout(() => { try { f.focus(); } catch (e) { } }, 300);
+}
+$('#ctaRun').addEventListener('click', e => { e.stopPropagation(); runGame(); });
+$('#mGame').onclick = () => { closeMenu(); runGame(); };
+$('#gBack').onclick = () => {
+  const f = $('#game iframe'); if (f) f.remove();
+  $('#game').hidden = true; paused = false; last = performance.now(); preview(); showUI(); root.focus();
+};
+/* 기기 화면 안 미리보기: 불러온 실제 게임을 소리 없이 띄운다 */
+const MUTE = '<script>(function(){try{var C=window.AudioContext||window.webkitAudioContext;if(C){var N=class extends C{get destination(){if(!this.__g){this.__g=this.createGain();this.__g.gain.value=0;this.__g.connect(super.destination)}return this.__g}};window.AudioContext=window.webkitAudioContext=N}var p=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.muted=true;return p.apply(this,arguments)}}catch(e){}})()<\/script>';
+let pv = null;
+function unpreview() { if (pv) { pv.remove(); pv = null; $('#devSch').style.display = ''; } }
+function preview(force) {
+  const want = !!gameHTML && Q >= 2 && (cur === 8 || cur === 9) && $('#game').hidden;
+  if (!want) { unpreview(); return; }
+  if (pv && !force) return;
+  unpreview();
+  let h = gameHTML; const m = h.match(/<head[^>]*>/i);
+  h = m ? h.replace(m[0], m[0] + MUTE) : MUTE + h;
+  pv = document.createElement('iframe'); pv.setAttribute('tabindex', '-1');
+  const box = $('#devIn'), bw = 964, bh = 526, vw = 1600, vh = 900, s = Math.min(bw / vw, bh / vh);
+  pv.style.cssText = `width:${vw}px;height:${vh}px;transform:translate(${(bw - vw * s) / 2}px,${(bh - vh * s) / 2}px) scale(${s})`;
+  pv.srcdoc = h; box.appendChild(pv); $('#devSch').style.display = 'none';
+}
+
+vis(); apply();
+requestAnimationFrame(frame);
+window.__P = { go, next, prev, skip, start, get cur() { return cur; }, get step() { return step; }, get Q() { return Q; }, setQ(q) { qAuto = false; Q = q; resize(); }, get flying() { return !!F; } };
+}
+</script>
+</body></html>
